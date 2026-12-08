@@ -21,7 +21,7 @@
 ### Free Platform
 | Feature | Details |
 |---|---|
-| 📖 Lessons | 14 hands-on lessons, Beginner to Advanced (lessons 1–6 free, 7–14 premium) |
+| 📖 Lessons | 14 hands-on lessons, Beginner to Advanced (lessons 1–6 free in the browser, 7–14 in the Pro PDFs) |
 | ⚡ Commands | 85+ Linux commands covered across lessons, cheatsheet, and sandbox |
 | 🧪 Sandbox | Interactive bash sandbox — run commands in the browser |
 | 📋 Cheatsheet | 6-tab command reference (Navigation, Files, Permissions, Processes, Networking, Text Tools) |
@@ -38,7 +38,7 @@
 ### Games
 | Game | Details |
 |---|---|
-| 🖥️ [NETRUN](https://moshellinux.com/netrun.html) | SSH hacking sim. Break into a network of servers through real misconfigurations (default creds, weak SSH, SUID, rogue cron), then switch sides and harden every box. Attack track is free; the Defense track unlocks with a MOSHELL license. |
+| 🖥️ [NETRUN](https://moshellinux.com/netrun.html) | SSH hacking sim. Break into a network of servers through real misconfigurations (default creds, weak SSH, SUID, rogue cron). The attack track is free. The defense-track walkthrough is a PDF in MOSHELL Pro, or $5 on its own. |
 | 🎮 [Linux Trivia](https://moshellinux.com/quiz.html) | 100 questions from Lesson 01 to Docker, with rank badges. No login required. |
 
 Stuck in NETRUN? A full step-by-step walkthrough is included in MOSHELL Pro, or sold on its own for $5 at the [Gumroad store](https://moshell.gumroad.com).
@@ -60,7 +60,7 @@ Deep-dive PDF workbook that goes beyond the free platform:
 👉 [Get the Workbook](https://moshell.gumroad.com/l/fydlcl)
 
 ### 🏆 MOSHELL Pro — $37
-Everything in the workbook plus the Premium Lessons PDF (6 advanced topics) and the NETRUN walkthrough:
+All 14 lessons. Everything in the workbook, plus lessons 7–14 as PDFs and the NETRUN walkthrough. The Premium Lessons PDF covers these advanced topics:
 - 25-point server hardening checklist
 - iptables raw firewall — DROP policies, NAT, port forwarding
 - Docker — images, containers, Dockerfile, Docker Compose
@@ -85,6 +85,8 @@ moshell-missions.js    — Lesson task verification
 moshell-rewards.js     — Progress badges
 moshell-analytics.js   — Analytics events
 sitemap.xml            — Google sitemap
+robots.txt             — Crawler rules, points at the sitemap
+refund.html            — Refund policy
 CNAME                  — Custom domain (moshellinux.com)
 ```
 
@@ -111,7 +113,7 @@ Setup guide included in the platform and workbook.
 
 ## 📊 Platform Stats
 
-- ✅ 14 complete lessons (6 free)
+- ✅ 14 complete lessons (6 free in the browser, 8 in the Pro PDFs)
 - ✅ 85+ Linux commands covered
 - ✅ 4 learning tracks
 - ✅ Interactive command sandbox
