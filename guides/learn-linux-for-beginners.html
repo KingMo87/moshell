@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
+</script>
+<script src="../moshell-analytics.js"></script>
+<title>Learn Linux for Beginners: First Commands</title>
+<meta name="description" content="New to Linux? Learn what the kernel, a distro, and the shell are, then practice pwd, ls, cd, files, and apt using MOSHELL&#x27;s six free beginner lessons.">
+<meta name="author" content="MOSHELL Linux Platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101218">
+<link rel="canonical" href="https://moshellinux.com/guides/learn-linux-for-beginners.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="Learn Linux for Beginners: First Commands">
+<meta property="og:description" content="New to Linux? Learn what the kernel, a distro, and the shell are, then practice pwd, ls, cd, files, and apt using MOSHELL&#x27;s six free beginner lessons.">
+<meta property="og:url" content="https://moshellinux.com/guides/learn-linux-for-beginners.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learn Linux for Beginners: First Commands">
+<meta name="twitter:description" content="New to Linux? Learn what the kernel, a distro, and the shell are, then practice pwd, ls, cd, files, and apt using MOSHELL&#x27;s six free beginner lessons.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Learn Linux for beginners",
+  "description": "New to Linux? Learn what the kernel, a distro, and the shell are, then practice pwd, ls, cd, files, and apt using MOSHELL's six free beginner lessons.",
+  "url": "https://moshellinux.com/guides/learn-linux-for-beginners.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "educationalLevel": "Beginner",
+  "learningResourceType": "Guide",
+  "teaches": "What Linux is, the first shell commands, and how to practice them",
+  "provider": {
+    "@type": "Organization",
+    "name": "MOSHELL Linux",
+    "url": "https://moshellinux.com/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<style>
+
+:root{
+  --bg:#101218;--bg2:#161920;--bg3:#0b0d11;--surface:#1a1e26;--border:#2c3340;--border2:#3c4554;
+  --green:#e2b657;--green2:#c99a3a;--green-bg:#2a2210;--cyan:#8ec4d4;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;
+  --on-accent:#0b0d11;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+@media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -12%,rgba(226,182,87,.10),transparent 55%),radial-gradient(700px 380px at 0% 8%,rgba(142,196,212,.05),transparent 46%),var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:20;background:var(--green);color:var(--on-accent);padding:10px 14px;font-weight:700;border-radius:10px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
+.logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
+.logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
+.top ul{display:flex;flex-wrap:wrap;gap:.15rem .9rem;list-style:none}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
+.top .logo{color:var(--text)}
+.top ul a:hover{color:var(--text)}
+main{max-width:46rem;margin:0 auto;padding:1.6rem var(--gut-r) 3.2rem var(--gut)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:1rem}
+.crumbs a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 .8rem}
+.lede{font-size:1.12rem;color:var(--text2);margin-bottom:1rem}
+h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2;margin:1.8rem 0 .55rem}
+h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
+p{color:var(--text2);margin:.7rem 0}
+p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+ul,ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+li{overflow-wrap:anywhere}
+code,pre{font-family:var(--mono)}
+.cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%}
+.exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
+.lab-row{margin:1.2rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
+.btn-g{background:var(--green);color:var(--on-accent)}
+.btn-g:hover{background:var(--green2)}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:1.4rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.pager a{flex:1 1 12rem;display:flex;flex-direction:column;gap:.15rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--border2);border-radius:12px;text-decoration:none;color:var(--text)}
+.pager a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pager a:hover{border-color:var(--green)}
+.bridge{margin:1.6rem 0;padding:1rem 1rem 1.2rem;border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,rgba(226,182,87,.14),rgba(226,182,87,.04) 40%,var(--surface))}
+.bridge h2{margin-top:.2rem}
+.bridge .btn{margin-top:.6rem}
+.signup{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.signup form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem;margin-top:.8rem}
+.signup label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:10px;font:inherit}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup button{border:0;cursor:pointer;font:inherit}
+.note{color:var(--text3);font-size:.95rem}
+footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+@media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top">
+  <a class="logo" href="../index.html" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
+  <ul>
+    <li><a href="../index.html#lessons">Lessons</a></li>
+    <li><a href="../guides/learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="../index.html#sandbox">Lab</a></li>
+    <li><a href="../sales.html">Pro — $37</a></li>
+  </ul>
+</nav>
+<main id="content">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Learn Linux for beginners</span>
+  </nav>
+  <p class="kicker">MOSHELL Linux · beginner guide · free</p>
+  <h1>Learn Linux for beginners</h1>
+  <p>Linux is the operating system under most servers, most cloud virtual machines, and a lot of the networking equipment you never see. You can learn the parts that matter for day-to-day work without a computer science degree. This page explains what Linux is, which commands to type first, and how to practice them with the free MOSHELL lessons. It follows those lessons. It does not invent a second curriculum, and it does not spell out lessons 7–14 beyond the short previews already published on the site.</p>
+<h2>What you are actually using</h2>
+<p>Linux, strictly speaking, is a kernel: the program that talks to the CPU, memory, disks, and network cards. Linus Torvalds released the first version in 1991. A distribution bundles that kernel with the GNU tools, a package manager, a shell, and a set of defaults. Ubuntu Server is the distribution MOSHELL uses. It is common on servers, and the commands transfer to Debian and to other systems that use apt.</p>
+<p>You rarely &quot;open Linux.&quot; You open a terminal. The terminal is a window that shows text. Inside it, a shell reads each line you type. On Ubuntu the shell is Bash, the Bourne Again Shell. You type a command, press Enter, and the shell asks the system to run that program, then prints whatever the program writes back.</p>
+<p>That loop, type then read then type the next command, is the skill. Graphical menus hide it. The shell does not.</p>
+<h2>Three commands that stop you getting lost</h2>
+<p>The free lesson on this is <a href="../lessons/01-shell-and-navigation.html">Lesson 01, The Shell and Navigation</a>. Three commands cover almost every &quot;where am I?&quot; moment.</p>
+<p>pwd prints the working directory, the folder you are in right now. Run it before you delete or overwrite anything. The answer is a path, such as /home/student.</p>
+<p>ls lists the names in the current directory. ls -la also lists hidden names, the ones that start with a dot, and shows permissions, owner, size, and time. If a directory looks empty, ls -la is the check you wanted.</p>
+<p>cd changes directory. cd /etc moves to an absolute path, which always starts at the root /. cd docs moves to a relative path, which starts from where you are. cd ~ goes to your home directory. cd .. goes up one level. cd - jumps back to the previous directory.</p>
+<p>Absolute versus relative is the idea that makes the rest of the filesystem readable. /etc/hostname is one specific file no matter where you stand. The name hostname, with no slash, is only a name in the current directory, and it may not be there. The root of the filesystem is /, not a drive letter. Home, configuration, logs, and temporary files are directories under that one tree.</p>
+<p>Open the interactive lab for Lesson 01 and run pwd, then cd /etc, then ls, then cd -. Then run ls -la ~. If those commands feel plain, you are doing it right. They are the ones you will type every day.</p>
+<h2>Files do not go to a trash can</h2>
+<p><a href="../lessons/02-files-and-directories.html">Lesson 02, Files and Directories</a> is the next free lesson. On a server, the things you configure are files and directories: a config, a log, a script, a key.</p>
+<p>touch notes.txt creates an empty file. mkdir practice creates a directory. mkdir -p practice/lab/day1 creates missing parents in one step. cp copies a file, and cp -r copies a directory. mv renames a file or moves it into another directory. ln -s creates a symbolic link, a name that points at another name.</p>
+<p>rm deletes a file. It does not move the file to a trash folder. rm -rf somedir deletes that directory and everything under it. rmdir deletes a directory only when it is already empty, which makes it the safer command when you meant &quot;remove this empty folder.&quot;</p>
+<p>Run pwd and ls before rm. The usual accident is a recursive delete from the wrong folder. The lesson&#x27;s exercise is the right scale: make a directory called practice, put three files in it, copy one, move one, delete one, then remove the directory.</p>
+<p>Wildcards belong to the same lesson. * matches any stretch of characters, so ls *.log lists names ending in .log. Expand a wildcard with ls before you hand it to rm.</p>
+<h2>Reading a file, and passing output along</h2>
+<p><a href="../lessons/03-reading-and-editing-files.html">Lesson 03, Reading and Editing Files</a> is where a terminal starts to feel faster than clicking through a window.</p>
+<p>cat file prints the whole file. That is fine for a short note and a poor choice for a huge log. less file shows a page at a time. In a real terminal, q quits less and / searches. head -n 20 file shows the first 20 lines. tail -n 20 file shows the last 20, which is usually the part of a log that explains what just failed. tail -f file keeps printing new lines as they are written.</p>
+<p>Two pieces of punctuation matter as much as the program names. A single &gt; sends output into a file and replaces what was there. &gt;&gt; appends. 2&gt; sends only the error stream. A pipe, the | character, does not write a file. It feeds the command on the left into the command on the right. ls -la | grep &quot;.txt&quot; is a listing filtered to lines that contain .txt. You can read a chain from left to right: produce this, then filter it, then keep a few lines.</p>
+<p>The lesson also names nano and vim. A server often has no graphical editor, so one terminal editor is part of the job. You do not need to be fast in it to finish the free lessons.</p>
+<h2>The next three free lessons</h2>
+<p>Lessons 4, 5, and 6 are still early material. Each one has a single idea you will reuse.</p>
+<p><a href="../lessons/04-permissions-and-ownership.html">Lesson 04, Permissions and Ownership</a> is the mode at the start of ls -la. Read is 4, write is 2, execute is 1. 644 is rw-r--r-- and 755 is rwxr-xr-x. chmod sets it. chmod +x script.sh makes a script runnable. sudo runs one command as root. The exercise locks a file with mode 000, puts it back, and runs a one-line script.</p>
+<p><a href="../lessons/05-processes-and-system-info.html">Lesson 05, Processes and System Info</a> treats every running program as a process with a numeric PID. ps aux lists them, top updates live, and kill PID asks one to exit. kill -9 is the force option, used second, not first. free -h is memory and df -h is disk. The exercise starts sleep in the background and stops it.</p>
+<p><a href="../lessons/06-package-management.html">Lesson 06, Package Management</a> is apt on Ubuntu. sudo apt update refreshes the package list and does not install anything by itself. sudo apt upgrade installs pending updates. apt install adds a package, apt remove leaves config behind, and apt purge deletes that config. Update before you install. A stale list is why a package &quot;cannot be found.&quot; The exercise installs htop, purges it, and checks dpkg -l.</p>
+<h2>How to practice</h2>
+<p>Read a short section, then type the commands. Typing them is the practice.</p>
+<p>The sandbox on the <a href="../index.html#sandbox">MOSHELL homepage</a> runs in the browser. There is no account and no install. It simulates the commands the free lessons use. It is not a Linux kernel, so it will not install real packages or partition a disk. Use it to learn spelling and order. Each lesson page links to that lesson in the lab.</p>
+<p>A real machine is VirtualBox plus Ubuntu Server, both free. The <a href="../index.html#setup">VirtualBox notes</a> walk through it: at least 2048 MB of RAM, a 20 GB disk, the server image rather than the desktop image, and a snapshot named clean-install before you experiment. Take that snapshot before the delete exercise and before the installs. If you break the VM, restore the snapshot.</p>
+<p>Twenty minutes on one lesson, with pwd before any rm, is enough. Stop when you can predict the next line of output. &quot;No such file or directory&quot; almost always means the path is wrong. &quot;Permission denied&quot; almost always means the mode or the user is wrong, which is lesson 4.</p>
+<p>There is a second page on <a href="practice-linux-commands.html">how to practice Linux commands</a> if you want the session routine written out command by command.</p>
+<h2>After lesson 6</h2>
+<p>Lessons 1 through 6 are free on this site, in the browser and on the reading pages linked above. Lessons 7 through 14 are not published here as full lessons. They are PDFs in the <a href="https://moshell.gumroad.com/l/odlbsr">MOSHELL Full Bundle</a>, one payment of $37 on Gumroad. The previews already on the site name the topics: networking and SSH keys, a first bash script and cron, VirtualBox networking modes, an Nginx server, logs, disks and mounts, Docker, and Docker Compose. <a href="../lessons/06-package-management.html">The lesson 6 page</a> lists each preview and links the bundle. The $17 workbook is a separate PDF and does not include lessons 7–14.</p>
+<p>If you are still on lesson 1, leave the bundle alone. Do the six free lessons in order, then decide. The <a href="../sales.html">sales page</a> compares the free lab, the workbook, and the bundle.</p>
+  <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=1">Open the interactive lab</a></p>
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get free Linux lessons by email</h2>
+  <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  <form action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="note">Free follow. Submitting opens Gumroad's confirmation page.</p>
+</section>
+</main>
+<footer>
+  <div>
+    <p><span class="logo"><b>MOSHELL</b><small>LINUX</small></span></p>
+    <p>© 2026 MOSHELL Linux. All rights reserved.</p>
+  </div>
+  <p class="foot-links">
+    <a href="../index.html">Home</a>
+    <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="../sales.html">Pro</a>
+    <a href="../user-agreement.html">User Agreement</a>
+    <a href="../privacy.html">Privacy Notice</a>
+    <a href="../terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
+  </p>
+</footer>
+</body>
+</html>

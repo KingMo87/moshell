@@ -342,7 +342,17 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0}
 .ltags{display:flex;gap:6px;flex-wrap:wrap}
 .ltag{font-family:var(--mono);font-size:.75rem;padding:1px 8px;border:1px solid var(--border2);color:var(--text2)}
 .tg,.tc,.ta,.tp,.tr{background:transparent}
-.lcard-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:.3rem}
+.lcard-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:.3rem}
+.lesson-read{font-family:var(--mono);font-size:.75rem;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.lesson-reads{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
+.lesson-reads a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--border2);border-radius:999px;color:var(--text2);font-size:.92rem;text-decoration:none}
+.lesson-reads a:hover{border-color:var(--green);color:var(--text)}
+.signup-form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem}
+.signup-form label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup-form input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:var(--r);font:inherit}
+.signup-form input:focus{outline:none;border-color:var(--green)}
+.pro-bridge{margin-top:1.4rem;padding:1rem 1rem 1.15rem;border:2px solid var(--green);background:var(--green-bg);border-radius:var(--rl)}
+.pro-bridge .unlock-btn{margin-top:.5rem}
 .lprog-wrap{flex:1;height:8px;background:var(--bg3);border:1px solid var(--border);border-radius:99px;overflow:hidden}
 .lprog-fill{height:100%;background:var(--green);transition:width .4s}
 .lcheck{width:28px;height:28px;border:2px solid var(--text3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0;color:transparent}
@@ -559,6 +569,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
   <div class="nav-drawer" id="nav-drawer">
   <ul class="nav-links">
     <li><a href="#lessons">Lessons</a></li>
+    <li><a href="guides/learn-linux-for-beginners.html">Guide</a></li>
     <li><a href="#sandbox">Sandbox</a></li>
     <li><a href="netrun.html" class="nav-spot">NETRUN</a></li>
     <li><a href="quiz.html" class="nav-spot">Trivia</a></li>
@@ -632,7 +643,17 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
 <section class="section" id="lessons">
   <div class="sh">
     <h2 class="stitle">Lessons</h2>
-    <p class="ssub">Fourteen lessons. 1–6 are free in this browser. 7–14 are PDFs in MOSHELL Pro on Gumroad. Progress for the free lessons stays in this browser.</p>
+    <p class="ssub">Fourteen lessons. 1–6 are free in this browser. 7–14 are PDFs in MOSHELL Pro on Gumroad. Progress for the free lessons stays in this browser. Each free lesson also has a reading page.</p>
+  </div>
+  <div class="lesson-reads" role="navigation" aria-label="Free lesson pages">
+    <a href="lessons/01-shell-and-navigation.html">01 · The Shell &amp; Navigation</a>
+    <a href="lessons/02-files-and-directories.html">02 · Files &amp; Directories</a>
+    <a href="lessons/03-reading-and-editing-files.html">03 · Reading &amp; Editing Files</a>
+    <a href="lessons/04-permissions-and-ownership.html">04 · Permissions &amp; Ownership</a>
+    <a href="lessons/05-processes-and-system-info.html">05 · Processes &amp; System Info</a>
+    <a href="lessons/06-package-management.html">06 · Package Management</a>
+    <a href="guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="guides/practice-linux-commands.html">Practice guide</a>
   </div>
 
   <div id="lesson-progress-indicator">
@@ -653,6 +674,22 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
   </div>
 
   <div id="lessons-grid"></div>
+</section>
+
+<hr class="div">
+
+<section class="section" id="signup">
+  <div class="sh">
+    <h2 class="stitle">Get free Linux lessons by email</h2>
+    <p class="ssub">Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  </div>
+  <form class="signup-form" action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="fine">Free follow. Submitting opens Gumroad's confirmation page.</p>
 </section>
 
 <hr class="div">
@@ -821,6 +858,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
     <p>© 2026 MOSHELL Linux. All rights reserved.</p>
   </div>
   <p class="foot-links">
+    <a href="guides/learn-linux-for-beginners.html">Beginner guide</a>
     <a href="user-agreement.html">User Agreement</a>
     <a href="privacy.html">Privacy Notice</a>
     <a href="terms.html">Terms of sale</a>
@@ -1125,6 +1163,7 @@ const QUICKCMDS = ['help','ls -la','pwd','tree','find . -type f','ip a','ps aux'
 // ═══════════════════════════════════════════════
 let progress = JSON.parse(localStorage.getItem('mlp-progress') || '{}');
 let currentLesson = null;
+let showingProBridge = false;
 let cmdHistory = [], histIdx = -1;
 let cwd = '/home/student';
 
@@ -1148,6 +1187,42 @@ const DIFFMAP = {beginner:'d-b Beginner',intermediate:'d-i Intermediate',advance
 
 const FREE_LESSON_LIMIT = 6;
 const GUMROAD_PRO_URL = 'https://moshell.gumroad.com/l/odlbsr';
+const LESSON_PAGES = {
+  1:'lessons/01-shell-and-navigation.html',
+  2:'lessons/02-files-and-directories.html',
+  3:'lessons/03-reading-and-editing-files.html',
+  4:'lessons/04-permissions-and-ownership.html',
+  5:'lessons/05-processes-and-system-info.html',
+  6:'lessons/06-package-management.html'
+};
+
+function escText(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function proBridgeHtml(){
+  const blocks = LESSONS.filter(l => l.id > FREE_LESSON_LIMIT).map(l => {
+    const preview = l.preview || {intro:'', items:[]};
+    const items = (preview.items || []).map(i => '<li>' + escText(i) + '</li>').join('');
+    return '<h3>' + escText(l.num + ' — ' + l.title) + '</h3><p>' + escText(l.desc) + '</p><p>' + escText(preview.intro || '') + '</p><ul>' + items + '</ul>';
+  }).join('');
+  return '<div class="pro-bridge">'
+    + '<h3>Lessons 7–14 are in the $37 Full Bundle</h3>'
+    + '<p>Lessons 1–6 stay free in this browser. Lessons 7–14 are PDFs in the MOSHELL Full Bundle, one payment of $37 on Gumroad. Here is what each one covers.</p>'
+    + blocks
+    + '<a href="' + GUMROAD_PRO_URL + '" target="_blank" rel="noopener" class="unlock-btn" onclick="try{trackCta(\'buy_click_odlbsr\',{event_category:\'ecommerce\'});if(typeof gtag===\'function\'){gtag(\'event\',\'begin_checkout\',{currency:\'USD\',value:37.0,items:[{item_id:\'odlbsr\',item_name:\'MOSHELL Full Bundle\',price:37.0}]});}}catch(e){}">Get the Full Bundle — $37</a>'
+    + '</div>';
+}
+
+function openProBridge(){
+  showingProBridge = true;
+  currentLesson = 6;
+  document.getElementById('modal-title').textContent = '06 → 07 — Lessons 7–14';
+  document.getElementById('mark-btn').style.display = 'none';
+  document.getElementById('modal-body').innerHTML = proBridgeHtml();
+  document.getElementById('lesson-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
 
 function isLocked(id){
   return id > FREE_LESSON_LIMIT;
@@ -1181,6 +1256,7 @@ function lessonCard(l){
       <div class="lcard-footer">
         <div class="lprog-wrap"><div class="lprog-fill" style="width:${done?'100':'0'}%"></div></div>
         <span class="l-open-btn">${locked ? 'Get the PDF' : done ? 'Review' : 'Open lab'}</span>
+        ${LESSON_PAGES[l.id] ? `<a class="lesson-read" href="${LESSON_PAGES[l.id]}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">Read page</a>` : ''}
         <div class="lcheck">${locked ? '' : (done?'✓':'')}</div>
       </div>`;
   return el;
@@ -1230,6 +1306,7 @@ function filterLessons(f, btn){
 // LESSON MODAL
 // ═══════════════════════════════════════════════
 function openLesson(id){
+  showingProBridge = false;
   const l = LESSONS.find(x=>x.id===id);
   if(!l) return;
   currentLesson = id;
@@ -1278,12 +1355,19 @@ function openLesson(id){
   if(l.content.exercise){
     html += `<h3>Exercise</h3><p style="background:var(--green-bg);border:1px solid var(--green2);border-radius:var(--r);padding:.9rem 1rem;color:var(--text2)">${l.content.exercise}</p>`;
   }
+  if(LESSON_PAGES[l.id]){
+    html += `<p><a href="${LESSON_PAGES[l.id]}" style="color:var(--cyan);text-decoration:underline">Read this lesson page</a></p>`;
+  }
+  if(l.id === FREE_LESSON_LIMIT){
+    html += proBridgeHtml();
+  }
   mb.innerHTML = html;
   document.getElementById('lesson-modal').classList.add('open');
   document.body.style.overflow='hidden';
 }
 
 function closeModal(){
+  showingProBridge = false;
   document.getElementById('lesson-modal').classList.remove('open');
   document.body.style.overflow='';
   renderLessons();
@@ -1323,12 +1407,30 @@ function toggleDone(){
 }
 
 function prevLesson(){
+  if(showingProBridge){
+    showingProBridge = false;
+    document.getElementById('modal-box').scrollTop=0;
+    openLesson(6);
+    return;
+  }
   const idx = LESSONS.findIndex(l=>l.id===currentLesson);
   if(idx > 0){ document.getElementById('modal-box').scrollTop=0; openLesson(LESSONS[idx-1].id); }
 }
 function nextLesson(){
+  if(showingProBridge){
+    showingProBridge = false;
+    document.getElementById('modal-box').scrollTop=0;
+    openLesson(7);
+    return;
+  }
   const idx = LESSONS.findIndex(l=>l.id===currentLesson);
-  if(idx < LESSONS.length-1){ document.getElementById('modal-box').scrollTop=0; openLesson(LESSONS[idx+1].id); }
+  if(idx < 0 || idx >= LESSONS.length-1) return;
+  document.getElementById('modal-box').scrollTop=0;
+  if(LESSONS[idx].id === FREE_LESSON_LIMIT){
+    openProBridge();
+    return;
+  }
+  openLesson(LESSONS[idx+1].id);
 }
 
 function syntaxHL(code){

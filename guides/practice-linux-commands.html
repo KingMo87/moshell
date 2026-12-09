@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
+</script>
+<script src="../moshell-analytics.js"></script>
+<title>Practice Linux Commands for Beginners</title>
+<meta name="description" content="A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.">
+<meta name="author" content="MOSHELL Linux Platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101218">
+<link rel="canonical" href="https://moshellinux.com/guides/practice-linux-commands.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="Practice Linux Commands for Beginners">
+<meta property="og:description" content="A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.">
+<meta property="og:url" content="https://moshellinux.com/guides/practice-linux-commands.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Practice Linux Commands for Beginners">
+<meta name="twitter:description" content="A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Practice Linux commands as a beginner",
+  "description": "A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.",
+  "url": "https://moshellinux.com/guides/practice-linux-commands.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "educationalLevel": "Beginner",
+  "learningResourceType": "Guide",
+  "teaches": "How to practice Linux commands in short sessions",
+  "provider": {
+    "@type": "Organization",
+    "name": "MOSHELL Linux",
+    "url": "https://moshellinux.com/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<style>
+
+:root{
+  --bg:#101218;--bg2:#161920;--bg3:#0b0d11;--surface:#1a1e26;--border:#2c3340;--border2:#3c4554;
+  --green:#e2b657;--green2:#c99a3a;--green-bg:#2a2210;--cyan:#8ec4d4;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;
+  --on-accent:#0b0d11;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+@media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -12%,rgba(226,182,87,.10),transparent 55%),radial-gradient(700px 380px at 0% 8%,rgba(142,196,212,.05),transparent 46%),var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:20;background:var(--green);color:var(--on-accent);padding:10px 14px;font-weight:700;border-radius:10px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
+.logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
+.logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
+.top ul{display:flex;flex-wrap:wrap;gap:.15rem .9rem;list-style:none}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
+.top .logo{color:var(--text)}
+.top ul a:hover{color:var(--text)}
+main{max-width:46rem;margin:0 auto;padding:1.6rem var(--gut-r) 3.2rem var(--gut)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:1rem}
+.crumbs a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 .8rem}
+.lede{font-size:1.12rem;color:var(--text2);margin-bottom:1rem}
+h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2;margin:1.8rem 0 .55rem}
+h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
+p{color:var(--text2);margin:.7rem 0}
+p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+ul,ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+li{overflow-wrap:anywhere}
+code,pre{font-family:var(--mono)}
+.cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%}
+.exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
+.lab-row{margin:1.2rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
+.btn-g{background:var(--green);color:var(--on-accent)}
+.btn-g:hover{background:var(--green2)}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:1.4rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.pager a{flex:1 1 12rem;display:flex;flex-direction:column;gap:.15rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--border2);border-radius:12px;text-decoration:none;color:var(--text)}
+.pager a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pager a:hover{border-color:var(--green)}
+.bridge{margin:1.6rem 0;padding:1rem 1rem 1.2rem;border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,rgba(226,182,87,.14),rgba(226,182,87,.04) 40%,var(--surface))}
+.bridge h2{margin-top:.2rem}
+.bridge .btn{margin-top:.6rem}
+.signup{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.signup form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem;margin-top:.8rem}
+.signup label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:10px;font:inherit}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup button{border:0;cursor:pointer;font:inherit}
+.note{color:var(--text3);font-size:.95rem}
+footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+@media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top">
+  <a class="logo" href="../index.html" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
+  <ul>
+    <li><a href="../index.html#lessons">Lessons</a></li>
+    <li><a href="../guides/learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="../index.html#sandbox">Lab</a></li>
+    <li><a href="../sales.html">Pro — $37</a></li>
+  </ul>
+</nav>
+<main id="content">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Practice Linux commands as a beginner</span>
+  </nav>
+  <p class="kicker">MOSHELL Linux · beginner guide · free</p>
+  <h1>Practice Linux commands as a beginner</h1>
+  <p>Reading a list of Linux commands and typing them are different skills. The free MOSHELL lessons already contain the commands. This page is a way to practice them: what to do in one sitting, what to ignore, and when the browser lab is the wrong tool. The definitions of the shell, paths, and apt live in the <a href="learn-linux-for-beginners.html">beginner guide</a>. Use that page if a word here is new. Use this page when you are ready to sit down and type.</p>
+<h2>Predict, then type</h2>
+<p>Before you press Enter, say what you expect. Name the directory you think you are in. Name the files you think ls will show. Name whether the command will print text, change a file, or both.</p>
+<p>Then run it and compare. If the output matches, you can move on. If it does not, change one thing and run it again. Do not stack three &quot;fixes&quot; at once. You will not know which one mattered.</p>
+<p>Keep a scratch file, even a paper one. Write the command that surprised you and one sentence on why. That note is more useful next week than a screenshot of a green prompt.</p>
+<h2>A session that fits in half an hour</h2>
+<p>Use a timer. Twenty-five minutes of typing, then stop, even if the lesson has more sections. Tired practice turns into random commands.</p>
+<p>Start every session the same way.</p>
+<ol>
+<li>Run pwd. If you are not where you meant to be, cd there before anything else.</li>
+<li>Run ls -la. Read the names, including the dotfiles.</li>
+<li>Open one lesson section only. Type the commands from that section. Do not skim the next section yet.</li>
+<li>Change one argument on purpose. A different filename, a different directory, or head -n 5 instead of head -n 20.</li>
+<li>End with pwd again, so you leave knowing where the shell is sitting.</li>
+</ol>
+<p>That is the whole method. The lessons supply the commands. The session supplies the repetition.</p>
+<h2>Session: the shell</h2>
+<p>Use <a href="../lessons/01-shell-and-navigation.html">Lesson 01</a>. In the homepage lab, or in your VM, run the set below and read each line of output before the next command.</p>
+<p>Run pwd. Then ls. Then ls -la. Then cd /etc, pwd, ls, and cd - followed by pwd again. Then cd ~ and ls -la ~.</p>
+<p>You are done with this session when you can answer three questions without looking them up. What is the difference between cd /etc and cd etc? What does cd - return to? Which names does ls hide that ls -la shows?</p>
+<p>If cd etc fails, you are not in a directory that contains etc. That is a relative path doing what it should. Go home with cd ~ and try an absolute path instead.</p>
+<h2>Session: files, and the delete rule</h2>
+<p>Use <a href="../lessons/02-files-and-directories.html">Lesson 02</a>. Make the playground in your home directory so a mistake stays small.</p>
+<p>Run mkdir -p ~/practice/lab. Run touch ~/practice/lab/one.txt and the same for two.txt and three.txt. Copy one.txt to one.bak with cp. Rename two.txt with mv. Remove three.txt with rm. List the directory with ls before and after each change.</p>
+<p>Only then remove the directory. Prefer rmdir if you have already emptied it. Use rm -rf ~/practice only after pwd says you are not inside the directory you are about to delete, and after ls ~/practice shows the names you expect. There is no trash can. A snapshot on a VM is your undo. The browser sandbox can be reloaded. A real disk cannot.</p>
+<p>Before any wildcard delete, run the wildcard with ls. ls *.txt shows you the expansion. rm *.txt uses that same expansion. If the ls output is not exactly the set you mean, do not run rm.</p>
+<h2>Session: read, redirect, and pipe</h2>
+<p>Use <a href="../lessons/03-reading-and-editing-files.html">Lesson 03</a>. Pick a short file. On the sandbox, notes.txt in the home directory is a real sample the lab can print. cat it. Then head -n 5 and tail -n 5 on a longer file such as /etc/passwd if you are on a real Ubuntu machine or on the sandbox&#x27;s simulated passwd listing.</p>
+<p>Write a file on purpose. echo &quot;first&quot; &gt; ~/scratch.txt creates or replaces it. echo &quot;second&quot; &gt;&gt; ~/scratch.txt adds a line. cat ~/scratch.txt should show both lines. If you run the first command a second time, the single &gt; wipes the file back to one line. That surprise is the lesson. People lose notes by using &gt; when they meant &gt;&gt;.</p>
+<p>Then build one pipe. ls -la | grep txt filters a listing. On a real machine, cat /etc/passwd | wc -l counts accounts. Read the pipeline from left to right out loud. If you cannot say what each stage receives, split it and run the left command alone.</p>
+<p>less, and tail -f on a live log, need a real terminal. The lesson names both. The browser sandbox can show a simulated follow. A VM log is where tail -f becomes obvious, because some other command is appending lines while you watch.</p>
+<h2>When the browser lab is the wrong tool</h2>
+<p>The lab on the <a href="../index.html#sandbox">homepage</a> is a simulator. It is the right place to learn spelling, order, and the sample files the free lessons use. Open it from a lesson page with &quot;Open the interactive lab&quot; and that lesson&#x27;s commands are the ones to type.</p>
+<p>It is the wrong place to believe you installed software, killed a real process, or changed a real disk. apt in the sandbox prints a sample update. A VM&#x27;s apt talks to Ubuntu&#x27;s repositories and changes the machine. kill in the sandbox is not your laptop&#x27;s process table. chmod in the sandbox updates the simulation.</p>
+<p>Do <a href="../lessons/04-permissions-and-ownership.html">Lesson 04</a>, <a href="../lessons/05-processes-and-system-info.html">Lesson 05</a>, and <a href="../lessons/06-package-management.html">Lesson 06</a> once in the browser so the commands are familiar, then again on the Ubuntu Server VM if you want the result to be real. Take the clean-install snapshot from the <a href="../index.html#setup">VirtualBox notes</a> first. Install htop, run it, purge it, and confirm with dpkg -l, which is the lesson 6 exercise. Start sleep 300 in the background, find it with ps, and stop it with kill, which is the lesson 5 exercise. Set a file to mode 000 and put it back, which is the lesson 4 exercise.</p>
+<p>If a command prints &quot;command not found,&quot; the package is missing or the name is wrong. On Ubuntu, apt search is the lookup from lesson 6. If it prints &quot;Permission denied,&quot; look at ls -la and at whether you needed sudo. Do not jump to kill -9, and do not jump to rm -rf, to get past an error you have not read.</p>
+<h2>How you know it stuck</h2>
+<p>You know a lesson stuck when you can do the exercise from memory a day later, and when you can explain the output to someone else in one sentence. You do not need speed. You need to notice the directory, the redirection character, and the difference between update and upgrade.</p>
+<p>Stay on lessons 1–6 until that is true. They are free in the browser and on the reading pages linked above.</p>
+<p>Lessons 7–14 are a different kind of practice. They are not full text on this site. The published previews cover networking and SSH, a first shell script and cron, VirtualBox network modes, Nginx, logs, disks and mounts, Docker, and Docker Compose. Those lessons are PDFs in the <a href="https://moshell.gumroad.com/l/odlbsr">Full Bundle for $37</a>. <a href="../lessons/06-package-management.html">Lesson 06</a> lists each preview and has the button. Buy that when the free exercises are easy, not before.</p>
+<p>The <a href="../sales.html">sales page</a> is the on-site comparison of the free lab, the $17 workbook, and the bundle. The workbook does not include lessons 7–14.</p>
+  <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=1">Open the interactive lab</a></p>
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get free Linux lessons by email</h2>
+  <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  <form action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="note">Free follow. Submitting opens Gumroad's confirmation page.</p>
+</section>
+</main>
+<footer>
+  <div>
+    <p><span class="logo"><b>MOSHELL</b><small>LINUX</small></span></p>
+    <p>© 2026 MOSHELL Linux. All rights reserved.</p>
+  </div>
+  <p class="foot-links">
+    <a href="../index.html">Home</a>
+    <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="../sales.html">Pro</a>
+    <a href="../user-agreement.html">User Agreement</a>
+    <a href="../privacy.html">Privacy Notice</a>
+    <a href="../terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
+  </p>
+</footer>
+</body>
+</html>
