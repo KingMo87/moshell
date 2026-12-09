@@ -40,36 +40,119 @@
 <meta name="twitter:description" content="Browser-based interactive Linux sandbox plus a downloadable workbook. 18 hands-on labs, from $17.">
 <meta name="twitter:image" content="https://moshellinux.com/cover.png">
 
-<!-- ---------- STRUCTURED DATA (Product + two real Offers) ---------- -->
+<!-- ---------- STRUCTURED DATA (Organization, Product offers, FAQ) ---------- -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "MOSHELL Linux Platform",
-  "alternateName": "MOSHELL",
-  "description": "Browser-based interactive Linux course. 18 hands-on labs covering bash scripting, networking, SSH, Docker, firewalls, and server administration. Includes a downloadable PDF workbook.",
-  "brand": {
-    "@type": "Brand",
-    "name": "MOSHELL Linux Platform"
-  },
-  "category": "Educational Software",
-  "url": "https://moshellinux.com/sales.html",
-  "offers": [
+  "@graph": [
     {
-      "@type": "Offer",
-      "name": "Lab Workbook",
-      "price": "17",
-      "priceCurrency": "USD",
-      "url": "https://moshell.gumroad.com/l/fydlcl",
-      "availability": "https://schema.org/InStock"
+      "@type": "Organization",
+      "name": "MOSHELL Linux",
+      "url": "https://moshellinux.com/",
+      "logo": "https://moshellinux.com/cover.png",
+      "sameAs": [
+        "https://moshell.gumroad.com",
+        "https://github.com/KingMo87"
+      ]
     },
     {
-      "@type": "Offer",
-      "name": "MOSHELL Pro",
-      "price": "37",
-      "priceCurrency": "USD",
-      "url": "https://moshell.gumroad.com/l/odlbsr",
-      "availability": "https://schema.org/InStock"
+      "@type": "Product",
+      "name": "MOSHELL Linux Platform",
+      "alternateName": "MOSHELL",
+      "description": "Browser-based interactive Linux course. 18 hands-on labs covering bash scripting, networking, SSH, Docker, firewalls, and server administration. Includes a downloadable PDF workbook.",
+      "brand": {
+        "@type": "Brand",
+        "name": "MOSHELL Linux Platform"
+      },
+      "category": "Educational Software",
+      "url": "https://moshellinux.com/sales.html",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "MOSHELL Full Bundle",
+          "price": "37",
+          "priceCurrency": "USD",
+          "url": "https://moshell.gumroad.com/l/odlbsr",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "Lab Workbook",
+          "price": "17",
+          "priceCurrency": "USD",
+          "url": "https://moshell.gumroad.com/l/fydlcl",
+          "availability": "https://schema.org/InStock"
+        },
+        {
+          "@type": "Offer",
+          "name": "NETRUN walkthrough",
+          "price": "5",
+          "priceCurrency": "USD",
+          "url": "https://moshell.gumroad.com/l/ohmtuq",
+          "availability": "https://schema.org/InStock"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need any experience to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No experience needed. The beginner track starts from what a terminal is and builds up from there. If you can open a browser, you can start Lesson 01."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I need installed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing to start: the browser sandbox runs every lesson. For the VM labs you will use VirtualBox (free) and Ubuntu Server (free). The full setup guide is included and takes about 20 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does buying unlock lessons 7–14 in the browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Lessons 1–6 are already free in the browser. MOSHELL Pro is all 14 lessons: lessons 7–14 are PDFs in the Gumroad download, with the workbook and the NETRUN walkthrough. The site does not ask for a license key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I share access with my class?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The free platform at moshellinux.com is public, so share that link with anyone. The PDFs are tied to your purchase and should not be shared. Get in touch for classroom or group licensing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What Linux distro do you use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ubuntu Server LTS. It is the most widely used Linux distro for servers, has the best documentation, and everything you learn transfers directly to Debian, Kali and other distros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this enough to get a job in IT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It gives you the foundational Linux skills that sysadmin, DevOps, cloud and security roles require. Combined with a certification like CompTIA Linux+ or RHCSA, this content prepares you for those exams."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get access after purchase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instantly through Gumroad. The receipt email has the download links as soon as payment is confirmed. Lessons 1–6 are already on the site. Lessons 7–14 are in those PDFs. No account on this site and no waiting."
+          }
+        }
+      ]
     }
   ]
 }
@@ -313,12 +396,13 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
   </div>
 </nav>
 
+<main>
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-main">
       <p class="stag">One payment. The PDFs arrive in the Gumroad email.</p>
-      <h1>The rest of the course, plus the PDFs.</h1>
+      <h1>Learn Linux: MOSHELL Full Bundle</h1>
       <p class="hero-sub">Free gets you lessons 1–6 in the browser. Pro is all 14 lessons: 7–14 arrive as PDFs, with the workbook and the NETRUN walkthrough. One payment, no subscription.</p>
       <div class="btn-row">
         <a href="https://moshell.gumroad.com/l/odlbsr" target="_blank" rel="noopener" onclick="trackCta('buy_click_odlbsr',{event_category:'ecommerce'});if(typeof gtag==='function'){gtag('event','begin_checkout',{currency:'USD',value:37.0,items:[{item_id:'odlbsr',item_name:'MOSHELL Full Bundle',price:37.0}]});}" class="btn btn-g">Get MOSHELL Pro — $37</a>
@@ -667,7 +751,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
         <div class="faq-a">No. Lessons 1–6 are already free in the browser. MOSHELL Pro is all 14 lessons: lessons 7–14 are PDFs in the Gumroad download, with the workbook and the NETRUN walkthrough. The site does not ask for a license key.</div>
       </div><div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Can I share access with my class? <span class="faq-icon" aria-hidden="true">+</span></button>
-        <div class="faq-a">The free platform at moshellinux.com is public, so share that link with anyone. The PDFs are tied to your purchase and should not be shared. Get in touch for classroom or group licensing.</div>
+        <div class="faq-a">The free platform at moshellinux.com is public, so share that link with anyone. The PDFs are tied to your purchase and should not be shared. <a href="https://github.com/KingMo87" style="color:var(--green);text-decoration:underline">Get in touch</a> for classroom or group licensing.</div>
       </div><div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">What Linux distro do you use? <span class="faq-icon" aria-hidden="true">+</span></button>
         <div class="faq-a">Ubuntu Server LTS. It is the most widely used Linux distro for servers, has the best documentation, and everything you learn transfers directly to Debian, Kali and other distros.</div>
@@ -698,6 +782,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div>
@@ -709,6 +794,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
     <a href="user-agreement.html">User Agreement</a>
     <a href="privacy.html">Privacy Notice</a>
     <a href="terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
   </p>
 </footer>
 
