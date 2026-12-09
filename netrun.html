@@ -3,19 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MOSHELL — NETRUN // SSH Infiltration Sim</title>
+<title>NETRUN: Free SSH Hacking Game for Linux Practice</title>
 <link rel="canonical" href="https://moshellinux.com/netrun.html">
-<!-- Google Analytics 4 (same property as the MOSHELL platform) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS"></script>
+<meta name="description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="NETRUN: Free SSH Hacking Game for Linux Practice">
+<meta property="og:description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
+<meta property="og:url" content="https://moshellinux.com/netrun.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NETRUN: Free SSH Hacking Game for Linux Practice">
+<meta name="twitter:description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+<!-- Google Analytics 4 (same property as the MOSHELL platform). Library loads after first paint; the stub queues events. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230c0e12'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e8edf4'/></svg>">
 <meta name="theme-color" content="#0c0e12">
 <style>
@@ -365,53 +382,21 @@
      Premium Lessons (Server Hardening Checklist, Security Audit Lab) and the
      Lab Workbook, so gameplay rehearses the exact CHECK/FIX commands taught.
 
-   WHAT IT TEACHES  (two tracks, both from the paid PDFs)
-   -----------------------------------------------------
-   BREAK-IN TRACK (missions 1-3) — exploit the misconfigs the PDFs warn about:
-     1. web01 — default creds not changed + PermitRootLogin yes + a
-        world-writable file leaking the root password (Hardening Checklist).
-     2. app01 — a second UID-0 account and an empty-password backdoor,
-        found with the awk checks from Premium 06 Findings 03 & 04.
-     3. db01  — an unexpected SUID binary run by a rogue root cron job
-        (Premium 06 Findings 02 & 08), reached via a reused private key.
-
-   AUDIT & HARDEN TRACK (missions 4-6) — the Premium 06 blue-team workflow:
-     4. AUDIT  — run the real CHECK commands (find -perm, awk -F:, grep
-        PermitRootLogin, cat /etc/crontab, ufw status); findings populate the
-        `audit` board.
-     5. HARDEN — apply the real FIX commands: `harden sshd` (disable root
-        login + password auth), `harden firewall` (ufw enable).
-     6. LOCK DOWN — `harden userdel` (remove the backdoor), `harden suid`
-        (chmod u-s), `harden fail2ban` (deploy brute-force protection from
-        the Lab Workbook).
-
-   The attack techniques are standard, publicly documented ones (e.g. GTFOBins
-   for the SUID/cron abuse); the defensive checks and fixes are exactly the
-   Premium 06 audit workflow. Verified by an automated test suite (both tracks
-   solve end to end; audit + harden objectives all reachable).
+   WHAT IT TEACHES
+   ---------------
+   BREAK-IN TRACK (missions 1-3) is free in this file.
+   AUDIT & HARDEN (missions 4-6) is not shipped here. Buyers download the
+   NETRUN walkthrough PDF from Gumroad (included in MOSHELL Pro, or $5 alone).
 
    Drop-in for the MOSHELL platform alongside moshell-ctf / moshell-quiz.
    ========================================================================= */
 
 const SAVE_KEY = "moshell_netrun_v1";
 
-/* ---------- Gumroad license gate (unlocks the Defense track, missions 4-6) ---
-   Either valid MOSHELL license unlocks Track 2. The Gumroad verify API checks a
-   key against ONE product_id, so we try each product's id in turn.
-   product_id known from the platform: the Lab Workbook / Premium tier.
-   >>> PASTE the second product_id below (the Full Bundle / MOSHELL Pro id) so
-       both products' keys are accepted. Leave the known one as-is.            */
-const LICENSE_PRODUCT_IDS = [
-  "LMffutnTJooI_6r4WTZx9A=="   // MOSHELL Pro / Full Bundle — same product_id the main site verifies against
-  // OPTIONAL: if the $17 Lab Workbook is a SEPARATE Gumroad product you also want to
-  // accept, add its product_id on a new line above this comment, e.g.:
-  //   , "PASTE_WORKBOOK_PRODUCT_ID_HERE"
-];
-const GUMROAD_VERIFY_URL = "https://api.gumroad.com/v2/licenses/verify";
-// NOTE: confirm the store handle matches your live links (the product SLUGS fydlcl/odlbsr are correct).
+/* Defense-track steps are not unlocked in the browser. Buyers download the
+   walkthrough PDF from Gumroad. The $17 workbook does not include it. */
 const BUY_URL_WORKBOOK = "https://moshell.gumroad.com/l/fydlcl"; // $17 Lab Workbook
-const BUY_URL_BUNDLE   = "https://moshell.gumroad.com/l/odlbsr"; // $37 Full Bundle / Pro
-// >>> PASTE the $5 NETRUN Walkthrough slug in place of PASTE_WALKTHROUGH_SLUG
+const BUY_URL_BUNDLE   = "https://moshell.gumroad.com/l/odlbsr"; // $37 Full Bundle / Pro (all 14 lessons)
 const BUY_URL_WALKTHROUGH = "https://moshell.gumroad.com/l/ohmtuq"; // $5 NETRUN Walkthrough
 
 /* GA4 event helper — safe no-op if gtag isn't loaded (offline / tests). */
@@ -463,13 +448,12 @@ function baseNet(){ return {
       // audit findings on this host (Premium 06 + Hardening Checklist)
       misconfigs:[
         {id:"F01", key:"worldwritable", desc:"World-writable file (/var/www/html/config.bak)",
-         check:/find\s+\/.*-perm\s+-o\+?w|find\s+\/.*-perm\s+-o\+w|find\s+\/.*-perm.*o\+w/i,
-         checkHint:"find / -type f -perm -o+w 2>/dev/null", fix:"chmod o-w"},
+         check:/find\s+\/.*-perm\s+-o\+?w|find\s+\/.*-perm\s+-o\+w|find\s+\/.*-perm.*o\+w/i, fix:"chmod o-w"},
         {id:"F06", key:"rootssh", desc:"SSH allows root login (PermitRootLogin yes)",
-         check:/grep\s+PermitRootLogin/i, checkHint:"grep PermitRootLogin /etc/ssh/sshd_config",
+         check:/grep\s+PermitRootLogin/i,
          fix:"harden sshd"},
         {id:"F07", key:"nofirewall", desc:"No firewall active",
-         check:/ufw\s+status|iptables\s+-L/i, checkHint:"ufw status",
+         check:/ufw\s+status|iptables\s+-L/i,
          fix:"harden firewall"}
       ],
       sudo:{ student:["/bin/cat"] } // student may 'sudo cat' anything (over-broad sudo, checklist violation)
@@ -494,11 +478,9 @@ function baseNet(){ return {
       },
       misconfigs:[
         {id:"F03", key:"uid0", desc:"Second user with UID 0 (backdoor account)",
-         check:/awk\s+-F:.*\$3\s*==\s*0|awk.*UID|awk.*\$3==0/i,
-         checkHint:"awk -F: '($3 == 0) {print}' /etc/passwd", fix:"userdel backdoor"},
+         check:/awk\s+-F:.*\$3\s*==\s*0|awk.*UID|awk.*\$3==0/i, fix:"userdel backdoor"},
         {id:"F04", key:"emptypass", desc:"Empty password in /etc/shadow (backdoor)",
-         check:/awk\s+-F:.*\$2\s*==\s*""|awk.*\$2==""/i,
-         checkHint:"sudo awk -F: '($2 == \"\") {print $1}' /etc/shadow", fix:"passwd backdoor"}
+         check:/awk\s+-F:.*\$2\s*==\s*""|awk.*\$2==""/i, fix:"passwd backdoor"}
       ],
       // deploy can sudo-read shadow (needed for the F04 audit check)
       sudo:{ deploy:["/usr/bin/awk", "/bin/cat"] },
@@ -524,10 +506,10 @@ function baseNet(){ return {
       },
       misconfigs:[
         {id:"F02", key:"suid", desc:"Unexpected SUID binary (/usr/local/bin/backup.sh)",
-         check:/find\s+\/.*-perm\s+-4000/i, checkHint:"find / -perm -4000 -type f 2>/dev/null",
+         check:/find\s+\/.*-perm\s+-4000/i,
          fix:"chmod u-s"},
         {id:"F08", key:"roguecron", desc:"Cron job you did not create (root, every minute)",
-         check:/crontab\s+-l|cat\s+\/etc\/crontab/i, checkHint:"cat /etc/crontab",
+         check:/crontab\s+-l|cat\s+\/etc\/crontab/i,
          fix:"remove cron"}
       ],
       // escalation: the SUID+writable backup.sh is run by root cron -> edit + wait = root
@@ -592,49 +574,23 @@ const MISSIONS = [
       "Edit the SUID+cron script so it runs as root: `exploit backup.sh`. Wait for cron, then `cat /root/flag.txt`."
     ]},
 
-  /* ===== AUDIT & HARDEN TRACK (defensive) — the Premium 06 blue-team workflow ===== */
+  /* Defense track is a Gumroad PDF. Titles stay so the menu can point at the download.
+     Step-by-step checks, fixes, and flags are not shipped on this page. */
   { id:4, title:"Audit: run the checks", host:null, track:"defense",
-    flag:"NETRUN{audit_complete}", pts:100,
-    brief:"Switch sides. Run the Premium 06 CHECK commands across the boxes you own and find every misconfiguration. Type `audit` to see your findings board.",
-    objectives:[
-      {k:"a_f01", t:"Find the world-writable file (F01)"},
-      {k:"a_f02", t:"Find the unexpected SUID binary (F02)"},
-      {k:"a_f03", t:"Find the UID-0 backdoor (F03)"},
-      {k:"a_f04", t:"Find the empty password (F04)"},
-      {k:"a_f06", t:"Find root SSH login enabled (F06)"},
-      {k:"a_f07", t:"Find the firewall is disabled (F07)"},
-      {k:"a_f08", t:"Find the rogue cron job (F08)"}
-    ],
-    hints:[
-      "You need to be logged into a host to audit it. On each box, run the CHECK commands from Premium 06. Type `audit` anytime to see the findings board.",
-      "web01: `find / -type f -perm -o+w`, `grep PermitRootLogin /etc/ssh/sshd_config`. app01: `awk -F: '($3==0){print}' /etc/passwd`, `awk -F: '($2==\"\"){print $1}' /etc/shadow`.",
-      "web01 also: `ufw status` (F07 firewall off). db01: `find / -perm -4000 -type f`, `cat /etc/crontab`. Once all findings show on the `audit` board, run `submit NETRUN{audit_complete}`."
-    ]},
+    flag:"", pts:100,
+    brief:"Blue-team audit of the boxes you broke into. The steps are in the NETRUN walkthrough PDF.",
+    objectives:[],
+    hints:[]},
   { id:5, title:"Harden: SSH & firewall", host:null, track:"defense",
-    flag:"NETRUN{web01_hardened}", pts:125,
-    brief:"Fix web01 using the Hardening Checklist. Disable root SSH, disable password auth, and enable the firewall — the real FIX commands.",
-    objectives:[
-      {k:"h_ssh",  t:"Disable root login + password auth"},
-      {k:"h_fw",   t:"Enable the firewall"}
-    ],
-    hints:[
-      "Be root on web01 (you own it from Mission 1). Apply the sshd fixes: `harden sshd` (disables PermitRootLogin & PasswordAuthentication, as the checklist's FIX column says).",
-      "Then enable the firewall: `harden firewall` (ufw enable, only necessary ports).",
-      "When both are done, `submit NETRUN{web01_hardened}`. Check progress anytime with `audit`."
-    ]},
+    flag:"", pts:125,
+    brief:"Hardening steps for the lab. Download the walkthrough with MOSHELL Pro, or on its own for $5.",
+    objectives:[],
+    hints:[]},
   { id:6, title:"Lock it down: fail2ban", host:null, track:"defense",
-    flag:"NETRUN{fail2ban_deployed}", pts:150,
-    brief:"Final defense: deploy fail2ban to auto-ban brute-force attackers, straight from the Lab Workbook. Then the whole lab is attacked AND defended.",
-    objectives:[
-      {k:"d_removebd", t:"Remove the backdoor account (app01)"},
-      {k:"d_suid",     t:"Strip the unexpected SUID bit (db01)"},
-      {k:"d_f2b",      t:"Deploy fail2ban"}
-    ],
-    hints:[
-      "Clean up the backdoors you found. On app01 as root: `harden userdel` removes the UID-0 backdoor account (Finding 03/04 FIX).",
-      "On db01 as root: `harden suid` strips the SUID bit off backup.sh (Finding 02 FIX: chmod u-s).",
-      "Deploy fail2ban on any owned host: `harden fail2ban` (Workbook: apt install fail2ban, jail.local, maxretry 3). Then `submit NETRUN{fail2ban_deployed}`."
-    ]}
+    flag:"", pts:150,
+    brief:"The last defense steps, including fail2ban, are in the walkthrough PDF on Gumroad.",
+    objectives:[],
+    hints:[]}
 ];
 
 /* ---------- Game state ---------------------------------------------- */
@@ -658,16 +614,14 @@ function fresh(){
     email:"",         // player's email (for follow-up)
     nickname:"",      // chosen handle
     pwChoice:null,    // which of the 8 passwords they picked (for the lesson)
-    licensed:false,   // valid Gumroad license -> Defense track unlocked
-    licenseKey:""     // stored key (so it persists)
+    licensed:false
   };
 }
 function save(){ try{ localStorage.setItem(SAVE_KEY, JSON.stringify({
   solved:S.solved, foundFlags:S.foundFlags, obj:S.obj, score:S.score, hintsUsed:S.hintsUsed,
   activeMission:S.activeMission, discovered:S.net.discovered, mode:S.mode, tutorialDone:S.tutorialDone,
   found:S.found, fixed:S.fixed,
-  onboarded:S.onboarded, email:S.email, nickname:S.nickname, pwChoice:S.pwChoice,
-  licensed:S.licensed, licenseKey:S.licenseKey
+  onboarded:S.onboarded, email:S.email, nickname:S.nickname, pwChoice:S.pwChoice
 })); }catch(e){} }
 function load(){
   try{
@@ -675,10 +629,11 @@ function load(){
     const d = JSON.parse(raw); const g = fresh();
     g.solved=d.solved||{}; g.foundFlags=d.foundFlags||{}; g.obj=d.obj||{}; g.score=d.score||0;
     g.hintsUsed=d.hintsUsed||{}; g.activeMission=d.activeMission||1;
+    if(g.activeMission>3) g.activeMission=1;
     g.mode=d.mode||"easy"; g.tutorialDone=!!d.tutorialDone;
     g.found=d.found||{}; g.fixed=d.fixed||{};
     g.onboarded=!!d.onboarded; g.email=d.email||""; g.nickname=d.nickname||""; g.pwChoice=d.pwChoice??null;
-    g.licensed=!!d.licensed; g.licenseKey=d.licenseKey||"";
+    g.licensed=false;
     if(d.discovered) g.net.discovered=d.discovered;
     return g;
   }catch(e){ return null; }
@@ -806,7 +761,7 @@ function localCmd(cmd,args,A){
     case "mode": return setMode(args[0]);
     case "tasks": case "checklist": case "objectives": return showChecklist();
     case "audit": return auditBoard();
-    case "unlock": return verifyLicense(A);
+    case "unlock": return paywall();
     case "harden": case "fix": case "exploit":
       teach(`${cmd}: you need to be inside a host.`,"ssh into a box first, then run audit/harden/exploit there.");
       return;
@@ -852,7 +807,7 @@ function remoteCmd(cmd,args,A){
     case "exploit": return exploitCmd(fs,args,A);
     case "harden": case "fix": return hardenCmd(fs,args,A);
     case "audit": return auditBoard();
-    case "unlock": return verifyLicense(A);
+    case "unlock": return paywall();
     case "ssh": return sshConnect(A);   // pivot from inside a host
     case "scan": return scan(args[0]);  // scan from inside too
     case "submit": return submitFlag(A);
@@ -887,20 +842,7 @@ function checkAudit(line){
   box.misconfigs.forEach(mc=>{ if(mc.check.test(line)) recordFinding(mc); });
 }
 function auditBoard(){
-  out("── SECURITY AUDIT BOARD (Premium 06) ──","info");
-  const allFindings=[];
-  for(const ip in S.net.hosts){
-    (S.net.hosts[ip].misconfigs||[]).forEach(mc=> allFindings.push({ip,name:S.net.hosts[ip].name,mc}));
-  }
-  allFindings.forEach(({name,mc})=>{
-    const found=S.found[mc.id], fixed=S.fixed[mc.fix]||fixApplied(mc);
-    const mark = fixed?"[FIXED]":found?"[FOUND]":"[ ... ]";
-    const cls  = fixed?"ok":found?"info":"dim";
-    out(`  ${mark} ${mc.id} (${name}) ${mc.desc}`,cls);
-    if(!found) out(`         check: ${mc.checkHint}`,"dim");
-  });
-  const total=allFindings.length, found=allFindings.filter(x=>S.found[x.mc.id]).length;
-  out(`findings: ${found}/${total} located`, found===total?"ok":"dim");
+  paywall();
 }
 function fixApplied(mc){
   // map a misconfig's fix to a stored fixed key
@@ -1000,75 +942,13 @@ function exploitCmd(fs,args,A){
 }
 
 /* ---------- harden / fix (defensive FIX commands) ----------------- */
-function hardenCmd(fs,args,A){
-  const s=S.session, box=S.net.hosts[s.host];
-  const what=(args[0]||"").toLowerCase();
-  const needRoot = ()=>{ if(!s.root){ teach("harden: permission denied.","You must be root to apply fixes. Own the box first."); return false; } return true; };
-
-  switch(what){
-    case "sshd": case "ssh":
-      if(!needRoot()) return;
-      // FIX: PermitRootLogin no + PasswordAuthentication no (Hardening Checklist / Finding 06)
-      if(box.fs.etc&&box.fs.etc.ssh&&box.fs.etc.ssh.sshd_config){
-        box.fs.etc.ssh.sshd_config=box.fs.etc.ssh.sshd_config
-          .replace(/PermitRootLogin yes/,"PermitRootLogin no")
-          .replace(/PasswordAuthentication yes/,"PasswordAuthentication no");
-      }
-      if(box.users.root) box.users.root.pass=null; // root SSH now disabled
-      S.fixed.rootssh=true; S.fixed.ssh=true;
-      out("Applied: PermitRootLogin no; PasswordAuthentication no; reloaded sshd.","ok");
-      out("  (Hardening Checklist: 'Disable root SSH login', 'Disable password auth')","dim");
-      if(!S.solved[5]) markObj(5,"h_ssh");
-      break;
-    case "firewall": case "ufw":
-      if(!needRoot()) return;
-      S.fixed.firewall=true; S.fixed.nofirewall=true;
-      out("Applied: ufw enable — default deny, only 22 and 80 allowed.","ok");
-      out("  (Hardening Checklist: 'Firewall enabled', 'Only necessary ports open')","dim");
-      if(!S.solved[5]) markObj(5,"h_fw");
-      break;
-    case "userdel": case "backdoor":
-      if(!needRoot()) return;
-      if(box.users.backdoor){ delete box.users.backdoor;
-        if(box.fs.etc.passwd) box.fs.etc.passwd=box.fs.etc.passwd.split("\n").filter(l=>!/^backdoor:/.test(l)).join("\n");
-      }
-      S.fixed.uid0=true; S.fixed.emptypass=true;
-      out("Applied: userdel -r backdoor — UID-0 backdoor account removed.","ok");
-      out("  (Premium 06 Finding 03 & 04 FIX)","dim");
-      if(!S.solved[6]) markObj(6,"d_removebd");
-      break;
-    case "suid":
-      if(!needRoot()) return;
-      // chmod u-s on the SUID binary
-      (function strip(node){ if(node&&typeof node==="object"){ if(node.suid) node.suid=false; for(const k in node) strip(node[k]); } })(box.fs);
-      S.fixed.suid=true;
-      out("Applied: chmod u-s /usr/local/bin/backup.sh — SUID bit removed.","ok");
-      out("  (Premium 06 Finding 02 FIX)","dim");
-      if(!S.solved[6]) markObj(6,"d_suid");
-      break;
-    case "fail2ban":
-      if(!needRoot()) return;
-      S.fixed.fail2ban=true;
-      out("apt install fail2ban ... done","dim");
-      out("Wrote /etc/fail2ban/jail.local: [sshd] enabled=true, maxretry=3, bantime=1h","dim");
-      out("systemctl enable --now fail2ban","dim");
-      out("  [+] fail2ban active — brute-force SSH attempts now auto-banned.","ok");
-      out("  (Lab Workbook: fail2ban jail.local)","dim");
-      if(!S.solved[6]) markObj(6,"d_f2b");
-      break;
-    default:
-      out("harden <what> — apply a FIX from the PDFs. Options:","info");
-      [["sshd","disable root login + password auth (Checklist / F06)"],
-       ["firewall","enable ufw, only needed ports (Checklist / F07)"],
-       ["userdel","remove the UID-0 backdoor account (F03/F04)"],
-       ["suid","strip the unexpected SUID bit (F02)"],
-       ["fail2ban","deploy fail2ban brute-force protection (Workbook)"]].forEach(([c,d])=>out(`  harden ${c.padEnd(9)} ${d}`));
-  }
-  save();
+function hardenCmd(){
+  paywall();
 }
 function showChecklist(){
   const m=MISSIONS.find(x=>x.id===S.activeMission);
   if(!m){ out("no active mission. type 'missions'.","dim"); return; }
+  if(m.track==="defense"){ paywall(); return; }
   if(!m.objectives){ out(`mission ${m.id} has no step checklist — use 'hint' instead.`,"dim"); return; }
   out(`── ${m.title} ──`,"info");
   printChecklist(m);
@@ -1369,8 +1249,9 @@ function captureFlag(flag){
 function submitFlag(flag){
   flag=flag.trim();
   if(!flag){ out("usage: submit NETRUN{...}","dim"); return; }
-  const m=MISSIONS.find(x=>x.flag===flag);
+  const m=MISSIONS.find(x=>x.flag && x.flag===flag);
   if(!m){ out("that flag is not recognised. keep hunting.","err"); return; }
+  if(m.track==="defense"){ paywall(); return; }
   if(S.solved[m.id]){ out("already solved.","dim"); return; }
   // attack host flags must actually be captured in-world
   if(m.host && !S.foundFlags[flag]){
@@ -1413,12 +1294,7 @@ function maybeUnlockSweep(){
   if(attackDone && !S._defenseAnnounced && ![4,5,6].every(id=>S.solved[id])){
     S._defenseAnnounced=true;
     out("\n[!] Break-in track complete. Nicely done — every box owned.","info");
-    if(S.licensed){
-      out("    DEFENSE track unlocked — now audit and harden the boxes you broke.","info");
-      out("    Start with mission 4:  type 'mission 4', then 'audit'.","info");
-    }else{
-      paywall();
-    }
+    paywall();
   }
 }
 
@@ -1435,47 +1311,25 @@ function updateHUD(){
   document.getElementById("rank").textContent=rankName();
 }
 
-/* ---------- License gate ------------------------------------------- */
+/* ---------- Defense track: download on Gumroad, not a browser unlock ---- */
 function isDefenseMission(id){ return id===4||id===5||id===6; }
-/* Verify a Gumroad license key against either product. */
-async function verifyLicense(key){
-  key=(key||"").trim();
-  if(!key){ out("usage: unlock <your-license-key>","dim"); return; }
-  track("netrun_unlock_attempt", {});
-  out("Verifying license with Gumroad...","dim");
-  for(const pid of LICENSE_PRODUCT_IDS){
-    if(!pid || pid.startsWith("PASTE_")) continue;
-    try{
-      const body=new URLSearchParams({product_id:pid, license_key:key, increment_uses_count:"false"});
-      const res=await fetch(GUMROAD_VERIFY_URL,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
-      const data=await res.json();
-      const purchase=(data&&data.purchase)||{};
-      if(data && data.success && !purchase.refunded && !purchase.chargebacked && !purchase.disputed){
-        S.licensed=true; S.licenseKey=key; save();
-        track("netrun_unlock_success", {});   // conversion!
-        out("  [+] License verified. DEFENSE track unlocked — welcome, blue team.","ok");
-        renderMissions(); showMission(4);
-        return;
-      }
-    }catch(e){ /* network/CORS — fall through to error */ }
-  }
-  out("License key not recognised. Check the key from your Gumroad receipt, or type 'unlock' with no key to see buying options.","err");
-}
 function paywall(){
-  track("netrun_paywall_view", {});   // player hit the premium gate
-  out("\n── DEFENSE TRACK IS PREMIUM ──","info");
-  out("You've broken into every box. The Audit & Harden track — the blue-team half —","");
-  out("is part of MOSHELL Premium. It teaches you to FIND and FIX every misconfiguration","");
-  out("you just exploited, straight from the MOSHELL Premium Lessons.","");
+  track("netrun_paywall_view", {});
+  out("\n── DEFENSE TRACK IS A PDF ──","info");
+  out("The attack track (missions 1–3) is free in this browser.","");
+  out("The audit and harden steps are not served here. They are in the NETRUN","");
+  out("walkthrough PDF: included with MOSHELL Pro (all 14 lessons, $37),","");
+  out("or $5 on its own. Gumroad emails the download. There is no key to paste.","");
   out("");
-  out("Any MOSHELL license unlocks it:","info");
+  out("Download it:","info");
   raw(`<div class="chips" style="margin:6px 0">
-    <a class="cmdchip buy" href="${BUY_URL_WORKBOOK}" target="_blank" rel="noopener"
-       onclick="checkout('workbook')">▸ Lab Workbook — $17</a>
+    <a class="cmdchip buy" href="${BUY_URL_WALKTHROUGH}" target="_blank" rel="noopener"
+       onclick="checkout('walkthrough')">▸ NETRUN Walkthrough — $5</a>
     <a class="cmdchip buy" href="${BUY_URL_BUNDLE}" target="_blank" rel="noopener"
-       onclick="checkout('bundle')">▸ Full Bundle / Pro — $37</a>
+       onclick="checkout('bundle')">▸ MOSHELL Pro — $37</a>
   </div>`);
-  out("Already bought? Enter your license key:  unlock <your-key>","info");
+  out("The $17 workbook is a separate PDF and does not include this walkthrough.","dim");
+  out(`Workbook: ${BUY_URL_WORKBOOK}`,"dim");
 }
 
 /* ---------- Walkthrough pointer ------------------------------------ */
@@ -1501,18 +1355,12 @@ function missionUnlocked(m){
   if(m.id===1) return true;
   if(m.id===2) return S.solved[1];
   if(m.id===3) return S.solved[2];
-  // Defense track: requires all three boxes owned AND a valid license
-  const attackDone=S.solved[1]&&S.solved[2]&&S.solved[3];
-  if(m.id===4) return attackDone && S.licensed;
-  if(m.id===5) return S.solved[4];
-  if(m.id===6) return S.solved[5];
-  return true;
+  return false;
 }
-/* Is a mission gated specifically by the paywall (prereqs met, just needs license)? */
+/* Defense missions always offer the Gumroad download once the attack track is done. */
 function needsLicense(m){
   if(!isDefenseMission(m.id)) return false;
-  const attackDone=S.solved[1]&&S.solved[2]&&S.solved[3];
-  return attackDone && !S.licensed;
+  return !!(S.solved[1]&&S.solved[2]&&S.solved[3]);
 }
 function renderMissions(){
   const html = MISSIONS.map(m=>{
@@ -1522,7 +1370,7 @@ function renderMissions(){
                 : gated?'<span class="badge pro">PRO</span>'
                 : unlocked?`<span class="badge">${m.pts}pt</span>`
                 :'<span class="badge locked">LOCK</span>';
-    const sub = unlocked?esc(m.brief) : gated?"Unlock with a MOSHELL license (tap for options)" : "complete previous missions to unlock";
+    const sub = unlocked?esc(m.brief) : gated?"Download the walkthrough on Gumroad" : "complete previous missions to unlock";
     return `<div class="mission ${solved?"done":""} ${S.activeMission===m.id?"active":""}"
                 onclick="showMission(${m.id})">
       <div class="mt">${m.id}. ${esc(m.title)} ${badge}</div>
@@ -1565,9 +1413,6 @@ const MISSION_STEPS = {
   1:["scan 10.0.0.5","ssh student@10.0.0.5 linux","sudo -l","sudo cat /var/www/html/config.bak","ssh root@10.0.0.5 toor","cat /root/flag.txt"],
   2:["scan","ssh deploy@10.0.0.12 deploy2021","awk -F: '($3==0){print}' /etc/passwd","ssh backdoor@10.0.0.12","cat /root/flag.txt"],
   3:["cat /home/deploy/id_ed25519","ssh -i id_ed25519 svc@10.0.0.20","find / -perm -4000 -type f","cat /etc/crontab","exploit backup.sh","cat /root/flag.txt"],
-  4:["find / -type f -perm -o+w","grep PermitRootLogin /etc/ssh/sshd_config","ufw status","awk -F: '($3==0){print}' /etc/passwd","cat /etc/crontab","audit","submit NETRUN{audit_complete}"],
-  5:["harden sshd","harden firewall","submit NETRUN{web01_hardened}"],
-  6:["harden userdel","harden suid","harden fail2ban","submit NETRUN{fail2ban_deployed}"]
 };
 function escAttr(s){ return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function printChecklist(m){
@@ -1597,6 +1442,7 @@ function runFromChip(cmd){
 function hint(){
   const m=MISSIONS.find(x=>x.id===S.activeMission);
   if(!m){ out("pick a mission first: mission <n>","dim"); return; }
+  if(m.track==="defense"){ paywall(); return; }
   if(S.solved[m.id]){ out("already solved — no hint needed.","dim"); return; }
   const used=S.hintsUsed[m.id]||0;
   if(used>=m.hints.length){ out("no more hints for this one. you've got this.","dim"); return; }
@@ -1726,7 +1572,7 @@ function printHelp(local){
      ["missions / mission <n>","list missions / read a brief + checklist"],
      ["tasks","show the current mission's step checklist"],
      ["audit","security-audit findings board (defense track)"],
-     ["unlock <key>","unlock the premium Defense track with a MOSHELL license"],
+     ["unlock","where to download the defense-track walkthrough"],
      ["hint","reveal the next hint for the active mission"],
      ["walkthrough","where to get the full step-by-step NETRUN walkthrough"],
      ["mode [easy|normal]","difficulty: easy = free hints (default)"],
@@ -1742,20 +1588,12 @@ function printHelp(local){
     [["ls [-a] [dir]","list files"],["cd <dir>","change directory"],
      ["cat <file>","read a file (root files need root)"],
      ["grep <pat> <file>","search inside a file"]].forEach(([c,d])=>out(`  ${c.padEnd(34)} ${d}`));
-    out("audit checks (Premium 06):","dim");
-    [["find / -type f -perm -o+w","world-writable files (F01)"],
-     ["find / -perm -4000 -type f","unexpected SUID binaries (F02)"],
-     ["awk -F: '($3==0){print}' /etc/passwd","UID-0 accounts (F03)"],
-     ["sudo awk -F: '($2==\"\"){print}' /etc/shadow","empty passwords (F04)"],
-     ["grep PermitRootLogin /etc/ssh/sshd_config","root SSH login (F06)"],
-     ["cat /etc/crontab","rogue cron jobs (F08)"],
-     ["ss -tulnp","listening ports"]].forEach(([c,d])=>out(`  ${c.padEnd(44)} ${d}`));
-    out("attack & fix:","dim");
+    out("attack:","dim");
     [["sudo <cmd>","run a permitted command as root"],
-     ["exploit backup.sh","abuse the SUID+cron combo (db01)"],
-     ["harden <sshd|firewall|userdel|suid|fail2ban>","apply a FIX from the PDFs"],
-     ["audit","findings board"],["tasks / hint","checklist / next hint"],
-     ["ssh user@host","pivot to another host"],["exit","disconnect"]].forEach(([c,d])=>out(`  ${c.padEnd(44)} ${d}`));
+     ["exploit backup.sh","abuse the SUID+cron combo on db01 (mission 3)"],
+     ["audit / harden","defense-track steps are in the walkthrough PDF"],
+     ["tasks / hint","checklist / next hint"],
+     ["ssh user@host","pivot to another host"],["exit","disconnect"]].forEach(([c,d])=>out(`  ${c.padEnd(28)} ${d}`));
   }
 }
 function aboutGame(){
@@ -1775,13 +1613,9 @@ function aboutGame(){
     ([k,v])=>out(`  • ${k.padEnd(30)} ${v}`));
   out("");
   out("AUDIT & HARDEN TRACK (blue team) — missions 4-6","info");
-  out("  Switch sides and run the real Premium 06 workflow:");
-  [["Audit","run the CHECK commands, find every misconfig ('audit' board)"],
-   ["Harden","apply the FIX commands: harden sshd / firewall / suid / userdel"],
-   ["fail2ban","deploy brute-force protection from the Lab Workbook"]].forEach(
-    ([k,v])=>out(`  • ${k.padEnd(30)} ${v}`));
-  out("");
-  out("Playing the game rehearses the exact commands from the paid material.","dim");
+  out("  Not played in this browser. The steps are in the walkthrough PDF:");
+  out("  MOSHELL Pro ($37, all 14 lessons) or the walkthrough on its own ($5).","dim");
+  out("  Type 'unlock' or 'walkthrough' for the Gumroad links.","dim");
 }
 function bootBanner(){
   raw(`<div class="banner-line">MOSHELL // NETRUN</div>`);

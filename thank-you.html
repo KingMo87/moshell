@@ -2,13 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS"></script>
+<!-- Google tag (gtag.js). Stub queues the purchase event; the library loads after first paint. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thank You — MOSHELL</title>
@@ -16,7 +21,8 @@
 <meta name="theme-color" content="#1a1916">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap"></noscript>
 <style>
 :root{
   --bg:#101218; --surface:#1a1e26; --surface2:#222733;
@@ -63,7 +69,7 @@ p{color:var(--text2); line-height:1.6; font-size:.95rem}
 <div class="card">
   <div class="icon" aria-hidden="true">&gt;_</div>
   <h1 id="title">Thank you for your purchase!</h1>
-  <p id="subtitle">Your receipt, PDFs, and license key are in the Gumroad email. Paste the key on the platform with “Have a license key?” to unlock lessons 7–14 in this browser.</p>
+  <p id="subtitle">Your receipt and PDF downloads are in the Gumroad email. Lessons 1–6 are free in the browser. Lessons 7–14 are in those PDFs (MOSHELL Pro is all 14 lessons). This site does not take a license key.</p>
   <div class="detail" id="detail" style="display:none"></div>
   <a href="https://moshellinux.com/" class="btn">Go to MOSHELL →</a>
   <p class="note">Didn't get the email? Check spam, or reach out and we'll sort it out.</p>
@@ -81,8 +87,10 @@ p{color:var(--text2); line-height:1.6; font-size:.95rem}
    Setup required in Gumroad (per product → Content → "Custom Delivery" /
    receipt redirect URL): set it to
      https://moshellinux.com/thank-you.html
-   for both the Lab Workbook (fydlcl) and Full Bundle (odlbsr) products.
-   (The previous GitHub Pages URL still works if Gumroad still points there.)
+   for the Lab Workbook (fydlcl), the Full Bundle (odlbsr), and the NETRUN
+   walkthrough if you use a receipt redirect there.
+   If Gumroad still has an older GitHub Pages project URL, replace it with
+   the moshellinux.com URL above.
    ──────────────────────────────────────────────────────────────────── */
 (function () {
   try {

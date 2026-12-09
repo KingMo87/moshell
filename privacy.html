@@ -10,7 +10,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1916'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e6e0d4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,650&display=swap"></noscript>
 <style>
 :root{--bg:#101218;--bg3:#0b0d11;--border:#2c3340;--green:#e2b657;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;--display:'Source Serif 4',Georgia,serif;--body:'Source Sans 3','Segoe UI',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));color-scheme:dark}
 @media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
@@ -38,7 +39,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
   <a class="nav-logo" href="index.html" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
 </nav>
 <main>
-  <p class="kicker">Last updated November 1, 2026</p>
+  <p class="kicker">Last updated December 8, 2026</p>
   <h1>Privacy Notice</h1>
   <p>MOSHELL Linux runs in your browser. This notice describes what the site stores on your device, and what leaves the device when you buy something or when analytics runs.</p>
 
@@ -47,13 +48,10 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
 
   <h2>Saved in this browser</h2>
   <p>The lab stores lesson progress and badges in this browser’s local storage, under names such as <code>mlp-progress</code> and <code>moshell-badges</code>. NETRUN and the trivia challenge save their own progress the same way. That information stays on your device. Clearing site data for moshellinux.com deletes it.</p>
-  <p>When Pro is unlocked, the browser stores a flag named <code>moshell_pro_unlock</code>. The license key itself is not kept in that flag.</p>
-
-  <h2>License check</h2>
-  <p>If you paste a license key, the page sends that key and the MOSHELL Pro product id to Gumroad at <code>api.gumroad.com</code> so Gumroad can say whether the purchase is valid. Gumroad’s own privacy policy covers what they do with that request.</p>
+  <p>Older versions of this site stored a flag named <code>moshell_pro_unlock</code> after a license check. This site does not read that flag, does not ask for a license key, and does not send a key to Gumroad.</p>
 
   <h2>Payments</h2>
-  <p>The workbook, MOSHELL Pro, and the NETRUN walkthrough are sold on Gumroad. Gumroad collects the email, the payment, and the receipt. MOSHELL Linux does not receive your card number.</p>
+  <p>The Lab Workbook is $17, MOSHELL Pro is $37 (all 14 lessons), and the NETRUN walkthrough is $5. They are sold on Gumroad. Gumroad collects the email, the payment, and the receipt, and emails the PDF download. MOSHELL Linux does not receive your card number. Refunds are described on the <a href="refund.html">refund policy</a> page.</p>
 
   <h2>Analytics</h2>
   <p>The pages load Google Analytics, measurement ID <code>G-3ZT815QEJS</code>. Google may set a cookie and receive the page address, a general location, and browser and device details. You can limit that in your browser’s cookie settings, or with Google’s Analytics opt-out.</p>
@@ -76,6 +74,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
     <a href="index.html">Home</a>
     <a href="user-agreement.html">User Agreement</a>
     <a href="privacy.html">Privacy Notice</a>
+    <a href="refund.html">Refunds</a>
   </p>
 </footer>
 </body>

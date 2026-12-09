@@ -14,8 +14,8 @@
      • also fires a GA4 lesson_complete event via trackLessonComplete()
        (defined in moshell-analytics.js — load that file BEFORE this one)
 
-   PAYWALL-SAFE: targets a free lesson only. It never unlocks lessons 7–12 —
-   your lock is id-based, so completion can't bypass it.
+   PAYWALL-SAFE: targets a free lesson only. It never unlocks lessons 7–14 —
+   those lessons are not served on this site, and completion can't bypass that.
 
    INSTALL (3 steps):
      1. Commit this file to your repo as  moshell-missions.js
