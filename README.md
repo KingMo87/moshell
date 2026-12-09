@@ -86,7 +86,7 @@ moshell-rewards.js     — Progress badges
 moshell-analytics.js   — Analytics events
 sitemap.xml            — Google sitemap
 robots.txt             — Crawler rules, points at the sitemap
-refund.html            — Refund policy
+refund.html            — Terms of sale (all sales final)
 CNAME                  — Custom domain (moshellinux.com)
 ```
 
