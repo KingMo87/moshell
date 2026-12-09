@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
+</script>
+<script src="../moshell-analytics.js"></script>
+<title>Linux Package Management for Beginners | L06</title>
+<meta name="description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
+<meta name="author" content="MOSHELL Linux Platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101218">
+<link rel="canonical" href="https://moshellinux.com/lessons/06-package-management.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="Linux Package Management for Beginners | L06">
+<meta property="og:description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
+<meta property="og:url" content="https://moshellinux.com/lessons/06-package-management.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux Package Management for Beginners | L06">
+<meta name="twitter:description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+<link rel="prev" href="05-processes-and-system-info.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Course",
+    "LearningResource"
+  ],
+  "name": "Lesson 06: Package Management",
+  "description": "Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.",
+  "url": "https://moshellinux.com/lessons/06-package-management.html",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "educationalLevel": "Intermediate",
+  "learningResourceType": "Lesson",
+  "teaches": "apt vs apt-get. Installing, updating, removing packages. dpkg basics. PPAs and snap.",
+  "courseCode": "L06",
+  "provider": {
+    "@type": "Organization",
+    "name": "MOSHELL Linux",
+    "url": "https://moshellinux.com/"
+  },
+  "isPartOf": {
+    "@type": "Course",
+    "name": "MOSHELL Linux Platform",
+    "url": "https://moshellinux.com/",
+    "provider": {
+      "@type": "Organization",
+      "name": "MOSHELL Linux",
+      "url": "https://moshellinux.com/"
+    }
+  }
+}
+</script>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<style>
+
+:root{
+  --bg:#101218;--bg2:#161920;--bg3:#0b0d11;--surface:#1a1e26;--border:#2c3340;--border2:#3c4554;
+  --green:#e2b657;--green2:#c99a3a;--green-bg:#2a2210;--cyan:#8ec4d4;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;
+  --on-accent:#0b0d11;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+@media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -12%,rgba(226,182,87,.10),transparent 55%),radial-gradient(700px 380px at 0% 8%,rgba(142,196,212,.05),transparent 46%),var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:20;background:var(--green);color:var(--on-accent);padding:10px 14px;font-weight:700;border-radius:10px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
+.logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
+.logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
+.top ul{display:flex;flex-wrap:wrap;gap:.15rem .9rem;list-style:none}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
+.top .logo{color:var(--text)}
+.top ul a:hover{color:var(--text)}
+main{max-width:46rem;margin:0 auto;padding:1.6rem var(--gut-r) 3.2rem var(--gut)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:1rem}
+.crumbs a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 .8rem}
+.lede{font-size:1.12rem;color:var(--text2);margin-bottom:1rem}
+h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2;margin:1.8rem 0 .55rem}
+h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
+p{color:var(--text2);margin:.7rem 0}
+p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+ul,ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+li{overflow-wrap:anywhere}
+code,pre{font-family:var(--mono)}
+.cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%}
+.exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
+.lab-row{margin:1.2rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
+.btn-g{background:var(--green);color:var(--on-accent)}
+.btn-g:hover{background:var(--green2)}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:1.4rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.pager a{flex:1 1 12rem;display:flex;flex-direction:column;gap:.15rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--border2);border-radius:12px;text-decoration:none;color:var(--text)}
+.pager a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pager a:hover{border-color:var(--green)}
+.bridge{margin:1.6rem 0;padding:1rem 1rem 1.2rem;border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,rgba(226,182,87,.14),rgba(226,182,87,.04) 40%,var(--surface))}
+.bridge h2{margin-top:.2rem}
+.bridge .btn{margin-top:.6rem}
+.signup{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.signup form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem;margin-top:.8rem}
+.signup label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:10px;font:inherit}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup button{border:0;cursor:pointer;font:inherit}
+.note{color:var(--text3);font-size:.95rem}
+footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+@media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top">
+  <a class="logo" href="../index.html" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
+  <ul>
+    <li><a href="../index.html#lessons">Lessons</a></li>
+    <li><a href="../guides/learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="../index.html#sandbox">Lab</a></li>
+    <li><a href="../sales.html">Pro — $37</a></li>
+  </ul>
+</nav>
+<main id="content">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="../index.html#lessons">Lessons</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Lesson 06</span>
+  </nav>
+  <p class="kicker">Lesson 06 · Intermediate · free</p>
+  <h1>Package Management</h1>
+  <p class="lede">apt vs apt-get. Installing, updating, removing packages. dpkg basics. PPAs and snap.</p>
+  <p>On Ubuntu and Debian-based systems, apt is your package manager — the app store of Linux. Understanding it lets you install any software in seconds.</p>
+  <h2>Core apt Commands</h2>
+<ul>
+<li>sudo apt update — refresh package lists from repositories</li>
+<li>sudo apt upgrade — install available updates</li>
+<li>sudo apt install nginx — install a package</li>
+<li>sudo apt remove nginx — remove (keep config)</li>
+<li>sudo apt purge nginx — remove + delete config files</li>
+<li>sudo apt autoremove — clean up unused dependencies</li>
+<li>apt search nginx — search for packages</li>
+<li>apt show nginx — show package info</li>
+</ul><h2>dpkg (lower level)</h2>
+<ul>
+<li>dpkg -l — list all installed packages</li>
+<li>dpkg -i package.deb — install a .deb file</li>
+<li>dpkg -r package — remove package</li>
+<li>dpkg -L nginx — list files installed by a package</li>
+</ul><h2>Snap &amp; Flatpak</h2>
+<ul>
+<li>snap install code — install VS Code via snap</li>
+<li>snap list — see installed snaps</li>
+<li>snap refresh — update all snaps</li>
+<li>Snaps are self-contained and sandboxed</li>
+<li>flatpak install flathub app.id — install flatpak app</li>
+</ul>
+  <h2>Practice commands</h2>
+  <div class="cmd">
+    <div class="bar">bash</div>
+    <pre><code># Always update first
+sudo apt update
+
+# Install useful tools
+sudo apt install -y htop curl wget net-tools nmap
+
+# Search for something
+apt search &quot;web server&quot;
+
+# See what a package includes
+apt show nginx
+
+# Clean up
+sudo apt autoremove -y
+sudo apt clean
+
+# List installed packages
+dpkg -l | grep nginx</code></pre>
+  </div>
+  <h2>Exercise</h2>
+  <p class="exercise">Install htop with apt. Run it. Then purge it. Use dpkg -l before and after to confirm installation and removal.</p>
+  <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=6">Open the interactive lab</a></p>
+  <p>New to the shell? Read <a href="../guides/learn-linux-for-beginners.html">Learn Linux for beginners</a> or <a href="../guides/practice-linux-commands.html">how to practice the commands</a>.</p>
+  <nav class="pager" aria-label="Lesson">
+    <a href="05-processes-and-system-info.html"><span>Previous</span>Lesson 05: Processes &amp; System Info</a>
+    <a href="#lessons-7-14"><span>Next</span>Lessons 7–14 in the Full Bundle</a>
+  </nav>
+  <section class="bridge" id="lessons-7-14">
+<h2>Lessons 7–14 are in the $37 Full Bundle</h2>
+<p>Lessons 1–6 stay free in the browser. Lessons 7–14 are PDFs in the MOSHELL Full Bundle, one payment of $37 on Gumroad. What each one covers, from the previews already on the site:</p>
+<h3>07 — Networking Basics</h3>
+<p>ip, ifconfig, ping, traceroute. DNS with nslookup and dig. SSH key-based authentication.</p>
+<p>Networking is where Linux administration gets real. Whether you are managing servers, setting up homelabs, or doing security work — you need to understand how Linux handles the network.</p>
+<ul>
+<li>ip a — show all network interfaces and IPs</li>
+<li>ip r — show routing table</li>
+<li>ip link show — show link layer info</li>
+<li>ifconfig — legacy command (still useful)</li>
+</ul>
+<h3>08 — Shell Scripting Intro</h3>
+<p>Write your first bash script. Variables, conditionals, loops. Making scripts executable. Cron.</p>
+<p>Shell scripting lets you automate repetitive tasks. A script is just a text file with a list of commands — but add variables, conditions, and loops and it becomes a powerful tool.</p>
+<ul>
+<li>#!/bin/bash — shebang line, always on line 1</li>
+<li>chmod +x script.sh — make executable</li>
+<li>./script.sh — run it</li>
+<li>bash script.sh — run without making executable</li>
+</ul>
+<h3>09 — VirtualBox &amp; VM Networking</h3>
+<p>NAT vs bridged vs host-only networking. Promiscuous mode on switches. Snapshots and cloning.</p>
+<p>VirtualBox gives you multiple networking modes, each with different isolation levels. Choosing the right one matters for homelab work, network security labs, and multi-VM setups.</p>
+<ul>
+<li>NAT — VM shares host&#x27;s IP, internet works, not reachable from LAN. Good for single VMs.</li>
+<li>Bridged — VM gets its own IP from your router, fully visible on LAN. Good for server testing.</li>
+<li>Host-Only — VM only talks to host, completely isolated from internet. Good for security labs.</li>
+<li>Internal Network — VMs talk to each other but not host or internet. Good for isolated multi-VM labs.</li>
+</ul>
+<h3>10 — Web Server Setup (Nginx)</h3>
+<p>Install and configure Nginx. Server blocks. SSL with Let&#x27;s Encrypt. Firewall with ufw.</p>
+<p>Nginx is one of the most widely-used web servers in the world. Setting it up from scratch teaches you about ports, services, firewalls, and TLS — all in one exercise.</p>
+<ul>
+<li>sudo apt install nginx</li>
+<li>sudo systemctl start nginx</li>
+<li>sudo systemctl enable nginx — start on boot</li>
+<li>sudo systemctl status nginx — check it&#x27;s running</li>
+</ul>
+<h3>11 — Logs &amp; Troubleshooting</h3>
+<p>journalctl, syslog, dmesg. Reading /var/log. grep for pattern matching. strace and lsof.</p>
+<p>When things break (and they will), logs are how you find out why. Linux has a rich logging system — once you know how to read it, debugging becomes methodical rather than guesswork.</p>
+<ul>
+<li>journalctl — all logs (oldest first)</li>
+<li>journalctl -r — reverse (newest first)</li>
+<li>journalctl -f — follow live (like tail -f)</li>
+<li>journalctl -u nginx — logs for specific service</li>
+</ul>
+<h3>12 — Disk &amp; Storage Management</h3>
+<p>df, du, lsblk, fdisk. Mounting and unmounting. fstab. LVM basics. Creating partitions.</p>
+<p>Storage management is fundamental for servers. You need to know how to add disks, partition them, mount them, and make mounts persistent across reboots.</p>
+<ul>
+<li>df -h — disk usage per mounted filesystem</li>
+<li>du -sh /var/log — size of a specific directory</li>
+<li>du -sh /* 2&gt;/dev/null | sort -h — find large dirs</li>
+<li>lsblk — list block devices (disks + partitions)</li>
+</ul>
+<h3>13 — Docker Fundamentals</h3>
+<p>Images, containers, exec, logs. Running Nginx in a container. Volumes and persistent data.</p>
+<p>Docker packages an application and everything it needs to run into a portable container — no more &quot;works on my machine.&quot; Understanding containers is now a baseline expectation for sysadmin and DevOps roles.</p>
+<ul>
+<li>docker pull nginx — download an image from Docker Hub</li>
+<li>docker run -d -p 8080:80 nginx — run a container</li>
+<li>docker ps — list running containers</li>
+<li>docker exec -it &lt;container&gt; bash — shell into a running container</li>
+</ul>
+<h3>14 — Deploying with Docker Compose</h3>
+<p>Multi-container stacks with docker-compose.yml. Service dependencies, ports, volumes, debugging.</p>
+<p>Real applications are rarely a single container — they&#x27;re a web server, a database, maybe a cache, all talking to each other. Docker Compose lets you define and run that whole stack with one file and one command.</p>
+<ul>
+<li>docker compose up -d — start every service in the file</li>
+<li>docker compose ps — list running services</li>
+<li>docker compose logs -f — follow logs for every service</li>
+<li>docker compose down — stop and remove everything</li>
+</ul>
+<a class="btn btn-g" href="https://moshell.gumroad.com/l/odlbsr">Get the Full Bundle — $37</a>
+</section>
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get free Linux lessons by email</h2>
+  <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  <form action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="note">Free follow. Submitting opens Gumroad's confirmation page.</p>
+</section>
+</main>
+<footer>
+  <div>
+    <p><span class="logo"><b>MOSHELL</b><small>LINUX</small></span></p>
+    <p>© 2026 MOSHELL Linux. All rights reserved.</p>
+  </div>
+  <p class="foot-links">
+    <a href="../index.html">Home</a>
+    <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="../sales.html">Pro</a>
+    <a href="../user-agreement.html">User Agreement</a>
+    <a href="../privacy.html">Privacy Notice</a>
+    <a href="../terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
+  </p>
+</footer>
+</body>
+</html>
