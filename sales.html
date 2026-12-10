@@ -161,8 +161,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1916'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e6e0d4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=optional">
 <style>
 /* MOSHELL sales page — charcoal lab (same tokens as index.html) */
 :root {
@@ -184,9 +184,9 @@
   --text2:    #b8c0cc;
   --text3:    #7d8694;
   --on-accent:#0b0d11;
-  --mono:     'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --body:     'Source Sans 3', 'Segoe UI', Arial, sans-serif;
-  --display:  'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono:     'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+  --body:     'Source Sans 3', 'Source Sans 3 Fallback', 'Segoe UI', Arial, sans-serif;
+  --display:  'Source Serif 4', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
   --r:        10px;
   --rl:       16px;
   --gut:      max(16px, env(safe-area-inset-left, 0px));
@@ -194,6 +194,9 @@
   color-scheme: dark;
 }
 @media (min-width: 760px) { :root { --gut: max(40px, env(safe-area-inset-left, 0px)); --gut-r: max(40px, env(safe-area-inset-right, 0px)); } }
+@font-face{font-family:'Source Serif 4 Fallback';src:local('Georgia');size-adjust:108%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:'Source Sans 3 Fallback';src:local('Arial');size-adjust:100%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:'IBM Plex Mono Fallback';src:local('Consolas'),local('Courier New');size-adjust:105%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:
@@ -389,7 +392,15 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
 <nav>
   <a class="nav-logo" href="https://moshellinux.com/"><b>MOSHELL</b><small>LINUX</small></a>
   <div class="nav-right">
-    <a class="nav-link" href="https://moshellinux.com/">Free lessons</a>
+    <a class="nav-link" href="index.html#lessons">Free lessons</a>
+    <a class="nav-link" href="lessons/01-shell-and-navigation.html">Lesson 01</a>
+    <a class="nav-link" href="lessons/02-files-and-directories.html">Lesson 02</a>
+    <a class="nav-link" href="lessons/03-reading-and-editing-files.html">Lesson 03</a>
+    <a class="nav-link" href="lessons/04-permissions-and-ownership.html">Lesson 04</a>
+    <a class="nav-link" href="lessons/05-processes-and-system-info.html">Lesson 05</a>
+    <a class="nav-link" href="lessons/06-package-management.html">Lesson 06</a>
+    <a class="nav-link" href="guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a class="nav-link" href="guides/practice-linux-commands.html">Practice guide</a>
     <a class="nav-link" href="#faq">FAQ</a>
     <a class="nav-link" href="index.html#pricing">Free vs Pro</a>
     <a href="#pricing" class="nav-cta">Pricing</a>
@@ -527,6 +538,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
           <li>Disk and LVM management lab</li>
           <li>NETRUN walkthrough: every mission solved step by step</li>
         </ul>
+        <a class="btn btn-o" href="https://moshell.gumroad.com/l/ohmtuq" target="_blank" rel="noopener">Get the NETRUN walkthrough — $5</a>
         <span class="pc-tag">PRO ONLY</span>
       </div>
     </div>
@@ -794,7 +806,17 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
     <a href="user-agreement.html">User Agreement</a>
     <a href="privacy.html">Privacy Notice</a>
     <a href="terms.html">Terms of sale</a>
+    <a href="index.html#lessons">Free lessons</a>
+    <a href="lessons/01-shell-and-navigation.html">Lesson 01</a>
+    <a href="lessons/02-files-and-directories.html">Lesson 02</a>
+    <a href="lessons/03-reading-and-editing-files.html">Lesson 03</a>
+    <a href="lessons/04-permissions-and-ownership.html">Lesson 04</a>
+    <a href="lessons/05-processes-and-system-info.html">Lesson 05</a>
+    <a href="lessons/06-package-management.html">Lesson 06</a>
+    <a href="guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="guides/practice-linux-commands.html">Practice guide</a>
     <a href="https://moshell.gumroad.com">Gumroad store</a>
+    <a href="https://github.com/KingMo87">Help on GitHub</a>
   </p>
 </footer>
 

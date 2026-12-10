@@ -33,8 +33,8 @@
   }
 
   /* ── which lesson this verified lab completes ─────────────────────────── */
-  const LESSON_ID    = 2;                       // Lesson 02 · Files & Directories (FREE)
-  const LESSON_TITLE = 'Lesson 02 · verified practice';
+  const LESSON_ID    = 1;                       // Lesson 01 · The Shell & Navigation (FREE)
+  const LESSON_TITLE = 'Lesson 01 · verified practice';
   const FREE_LIMIT   = (typeof FREE_LESSON_LIMIT !== 'undefined') ? FREE_LESSON_LIMIT : 6;
   if (LESSON_ID > FREE_LIMIT) {
     console.warn('[moshell-missions] LESSON_ID is paywalled — verification will not unlock it. Point it at a free lesson.');
@@ -128,26 +128,36 @@
     return _cat ? _cat(args, flags) : `cat: ${args[0]}: No such file or directory`;
   };
 
-  /* ════════════════════ TASKS — mirror Lesson 02's exercise ═══════════════ */
+  /* ════════════════════ TASKS — mirror Lesson 01's exercise ═══════════════ */
+  const seen = { pwd:false, cdEtc:false, lsEtc:false, cdDash:false, lsHome:false };
+  function noteCommand(raw){
+    const t = String(raw || '').trim().replace(/\s+/g, ' ');
+    if(!t) return;
+    const base = t.split(' ')[0];
+    if(base === 'pwd') seen.pwd = true;
+    if(t === 'cd /etc' || t === 'cd /etc/') seen.cdEtc = true;
+    if((base === 'ls' || t.indexOf('ls ') === 0) && typeof cwd !== 'undefined' && cwd === '/etc') seen.lsEtc = true;
+    if(t === 'cd -') seen.cdDash = true;
+    if(t === 'ls -la ~' || t === 'ls -la ~/' || t === 'ls -la /home/student' || t === 'ls -la /home/student/') seen.lsHome = true;
+  }
   const tasks = [
     {
-      title: 'Create a directory',
-      desc:  'Make a new directory called practice in your home folder.',
-      hint:  'mkdir creates a directory:  mkdir practice',
-      check: () => isDir('/home/student/practice')
+      title: 'Print the working directory',
+      desc:  'Run pwd so you can see the folder you are in.',
+      hint:  'pwd',
+      check: () => seen.pwd
     },
     {
-      title: 'Copy a file into it',
-      desc:  'Copy report.txt into the practice directory.',
-      hint:  'cp copies a file into a directory:  cp report.txt practice/',
-      check: () => { const a = LAB['/home/student/report.txt'], b = LAB['/home/student/practice/report.txt'];
-                     return !!(a && b && b.content === a.content); }
+      title: 'Visit /etc and list it',
+      desc:  'Change into /etc, then run ls.',
+      hint:  'cd /etc    then    ls',
+      check: () => seen.cdEtc && seen.lsEtc
     },
     {
-      title: 'Rename a file',
-      desc:  'Rename oldlog.txt to oldlog.bak.',
-      hint:  'mv renames a file:  mv oldlog.txt oldlog.bak',
-      check: () => !!LAB['/home/student/oldlog.bak'] && !LAB['/home/student/oldlog.txt']
+      title: 'Come back and list home',
+      desc:  'Run cd - to return, then ls -la ~ to see your home directory.',
+      hint:  'cd -    then    ls -la ~',
+      check: () => seen.cdDash && seen.lsHome
     },
   ];
   /* ════════════════════════════════════════════════════════════════════════ */
@@ -172,7 +182,7 @@
   const css = `
     #ms-panel{margin-top:1rem;border:1px solid var(--border2);border-radius:var(--rl);
       padding:1.2rem 1.3rem;background:var(--surface)}
-    #ms-panel h3{margin:0;font-size:.65rem;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
+    #ms-panel h2{margin:0;font-size:.65rem;letter-spacing:.18em;color:var(--green);text-transform:uppercase}
     #ms-sub{font-size:.72rem;color:var(--text2);margin:.4rem 0 0}
     #ms-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin:.9rem 0 1.1rem}
     #ms-bar i{display:block;height:100%;width:0;background:var(--green);transition:width .4s}
@@ -202,15 +212,18 @@
     #ms-reset:hover{color:var(--text);border-color:var(--text2)}`;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
-  const panel = document.createElement('div');
-  panel.id = 'ms-panel';
-  panel.innerHTML = `<h3>${LESSON_TITLE}</h3>
-    <p id="ms-sub">Do these in the sandbox above. Each ticks off when the machine reaches the goal — not by clicking.</p>
-    <div id="ms-bar"><i></i></div><div id="ms-list"></div>
-    <div id="ms-done"><b>Verified ✓</b> — Lesson 02 marked complete by what you did, not what you clicked.</div>
-    <button id="ms-reset">Reset practice files</button>`;
-  const anchor = document.getElementById('sandbox-wrap');
-  anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+  let panel = document.getElementById('ms-panel');
+  if (!panel) {
+    panel = document.createElement('div');
+    panel.id = 'ms-panel';
+    panel.innerHTML = `<h2>${LESSON_TITLE}</h2>
+      <p id="ms-sub">Do these in the sandbox above. Each ticks off when the machine reaches the goal — not by clicking.</p>
+      <div id="ms-bar"><i></i></div><div id="ms-list"></div>
+      <div id="ms-done"><b>Verified ✓</b> — Lesson 01 marked complete by what you did, not what you clicked.</div>
+      <button id="ms-reset" type="button">Reset practice</button>`;
+    const anchor = document.getElementById('sandbox-wrap');
+    if (anchor) anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+  }
 
   let attempts = 0, prevDone = 0;
   const firstIncomplete = () => tasks.findIndex(t => !t.check());
@@ -241,7 +254,7 @@
     const done = tasks.filter(t => t.check()).length;
     if (done > prevDone) {
       attempts = 0;
-      if (done === tasks.length) markLessonComplete();           // ← all verified → mark Lesson 02
+      if (done === tasks.length) markLessonComplete();           // ← all verified → mark Lesson 01
     } else { attempts++; }
     prevDone = done;
     render();
@@ -249,15 +262,15 @@
 
   /* wrap runCmd so checks run after every command — no edit to your file */
   const _runCmd = runCmd;
-  runCmd = function (raw) { _runCmd(raw); try { afterCommand(); } catch (e) { console.error(e); } };
+  runCmd = function (raw) { _runCmd(raw); try { noteCommand(raw); afterCommand(); } catch (e) { console.error(e); } };
 
   document.getElementById('ms-reset').onclick = function () {
-    dropFromDir('/home/student', 'practice/'); delete FS['/home/student/practice'];
-    delete FS['/home/student/practice/report.txt'];
-    dropFromDir('/home/student', 'oldlog.bak');
-    LAB = seedLab(); syncSeed();
+    seen.pwd = seen.cdEtc = seen.lsEtc = seen.cdDash = seen.lsHome = false;
+    if (typeof cwd !== 'undefined') cwd = '/home/student';
+    const prompt = document.querySelector('.ip');
+    if (prompt) prompt.textContent = 'student@moshell:/home/student$';
     prevDone = 0; attempts = 0; render();
-    if (typeof showToast === 'function') showToast('Practice files reset');
+    if (typeof showToast === 'function') showToast('Practice reset');
   };
 
   render();

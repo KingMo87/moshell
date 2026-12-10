@@ -98,8 +98,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231a1916'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e6e0d4'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=optional">
 <style>
 /* MOSHELL — workshop notes, not a SaaS landing page.
    Variable NAMES stay (--green etc.) because scripts set inline styles. */
@@ -128,9 +128,9 @@
   --text2:    #b8c0cc;
   --text3:    #7d8694;
   --on-accent:#0b0d11;
-  --mono:     'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
-  --sans:     'Source Sans 3', 'Segoe UI', Arial, sans-serif;
-  --display:  'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono:     'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, Menlo, Consolas, monospace;
+  --sans:     'Source Sans 3', 'Source Sans 3 Fallback', 'Segoe UI', Arial, sans-serif;
+  --display:  'Source Serif 4', 'Source Serif 4 Fallback', Georgia, 'Times New Roman', serif;
   --r:        10px;
   --rl:       16px;
   --glow:     0 24px 64px rgba(0,0,0,.32);
@@ -139,6 +139,9 @@
   color-scheme: dark;
 }
 @media (min-width: 760px) { :root { --gut: max(40px, env(safe-area-inset-left, 0px)); --gut-r: max(40px, env(safe-area-inset-right, 0px)); } }
+@font-face{font-family:'Source Serif 4 Fallback';src:local('Georgia');size-adjust:108%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
+@font-face{font-family:'Source Sans 3 Fallback';src:local('Arial');size-adjust:100%;ascent-override:95%;descent-override:25%;line-gap-override:0%}
+@font-face{font-family:'IBM Plex Mono Fallback';src:local('Consolas'),local('Courier New');size-adjust:105%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:
@@ -243,6 +246,10 @@ nav{
 .spot p{color:#d9d3c7;font-size:1rem;line-height:1.5}
 .spot-go{margin-top:auto;display:inline-flex;align-items:center;gap:.7rem;font-weight:700;color:var(--green)}
 .spot-price{display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;padding:.05rem .7rem;border-radius:999px;background:var(--green);color:var(--on-accent);font-family:var(--display);font-weight:650;font-size:1.25rem}
+.spot-price.note{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.01em;line-height:1.25;padding:.2rem .65rem;white-space:normal;text-align:center}
+.spot-link{display:flex;flex-direction:column;gap:.7rem;flex:1;min-width:0;color:inherit;text-decoration:none}
+.spot-buy{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;min-height:36px;margin-top:.35rem;padding:0 14px;border-radius:999px;background:var(--green);color:var(--on-accent);font-weight:700;text-decoration:none}
+.spot-buy:hover{background:var(--green2)}
 .kicker{font-family:var(--mono);font-size:.78rem;color:var(--green);letter-spacing:.04em}
 @media(max-width:960px){
   .hero-spots{grid-template-columns:1fr 1fr}
@@ -343,7 +350,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0}
 .ltag{font-family:var(--mono);font-size:.75rem;padding:1px 8px;border:1px solid var(--border2);color:var(--text2)}
 .tg,.tc,.ta,.tp,.tr{background:transparent}
 .lcard-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:.3rem}
-.lesson-read{font-family:var(--mono);font-size:.75rem;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+.lesson-read{font-family:var(--mono);font-size:.75rem;color:var(--cyan);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:4px 2px}
 .lesson-reads{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.5rem}
 .lesson-reads a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--border2);border-radius:999px;color:var(--text2);font-size:.92rem;text-decoration:none}
 .lesson-reads a:hover{border-color:var(--green);color:var(--text)}
@@ -358,7 +365,7 @@ hr.div{border:none;border-top:1px solid var(--border);margin:0}
 .lcheck{width:28px;height:28px;border:2px solid var(--text3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0;color:transparent}
 .lesson-card.done .lcheck{background:var(--green);border-color:var(--green);color:var(--on-accent)}
 .lesson-card.locked .lcheck{border-style:dashed}
-.l-open-btn{font-size:.82rem;color:var(--green);font-family:var(--mono);letter-spacing:.04em}
+.l-open-btn{font-size:.82rem;color:var(--green);font-family:var(--mono);letter-spacing:.04em;background:none;border:0;padding:4px 2px;min-height:24px;min-width:24px}
 .lock-badge{font-family:var(--mono);font-size:.72rem;padding:1px 6px;border:1px solid var(--border2);color:var(--text3);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 
 /* ═══ GAMES ═══ */
@@ -536,8 +543,8 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast,.fx-line,#progress-fill,.lprog-fill,#lesson-progress-fill,.lesson-card,.game-card{transition:none}.lesson-card:hover,.game-card:hover{transform:none}}
 
 /* ═══ VERIFIED PRACTICE PANEL (moshell-missions.js) — larger, square, on-theme ═══ */
-body #ms-panel{margin-top:16px;border:1px solid var(--border2);padding:1.3rem 1.3rem 1.1rem;background:var(--surface);border-radius:var(--rl)}
-body #ms-panel h3{font-family:var(--display);font-size:1.2rem;font-weight:650;color:var(--text);text-transform:none}
+body #ms-panel{margin-top:16px;border:1px solid var(--border2);padding:1.3rem 1.3rem 1.1rem;background:var(--surface);border-radius:var(--rl);min-height:492px}
+body #ms-panel h2{font-family:var(--display);font-size:1.2rem;font-weight:650;color:var(--text);text-transform:none;letter-spacing:0;margin:0}
 body #ms-sub{font-size:1.02rem;color:var(--text2);margin:.4rem 0 0}
 body #ms-bar{height:12px;background:var(--bg3);border:1px solid var(--border2);margin:1rem 0 1.1rem}
 body #ms-bar i{background:var(--green)}
@@ -552,7 +559,7 @@ body .ms-task[data-state=active] .ms-h::after,body .ms-task[data-state=locked] .
 body .ms-task[data-state=done]{border-color:var(--green)}
 body .ms-task[data-state=done] .ms-h{color:var(--text)}
 body .ms-task[data-state=locked]{opacity:.55}
-body #ms-done{border:2px solid var(--green);background:var(--green-bg);padding:1rem;color:var(--text);font-size:1.02rem}
+body #ms-done{display:none;border:2px solid var(--green);background:var(--green-bg);padding:1rem;color:var(--text);font-size:1.02rem}
 body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2);font-size:1rem}
 </style>
 </head>
@@ -564,7 +571,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
 
 <!-- NAV -->
 <nav id="site-nav">
-  <a class="nav-logo" href="#top" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
+  <a class="nav-logo" href="#top"><b>MOSHELL</b><small>LINUX</small></a>
   <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
   <div class="nav-drawer" id="nav-drawer">
   <ul class="nav-links">
@@ -603,7 +610,18 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
           <h2 class="stitle">Sandbox</h2>
           <p class="ssub">Type a Linux command. It runs in this browser.</p>
         </div>
-        <div class="sandbox-quickbtns" id="quick-btns"></div>
+        <div class="sandbox-quickbtns" id="quick-btns">
+          <button type="button" class="qbtn">help</button>
+          <button type="button" class="qbtn">ls -la</button>
+          <button type="button" class="qbtn">pwd</button>
+          <button type="button" class="qbtn">tree</button>
+          <button type="button" class="qbtn">find . -type f</button>
+          <button type="button" class="qbtn">ip a</button>
+          <button type="button" class="qbtn">ps aux</button>
+          <button type="button" class="qbtn">df -h</button>
+          <button type="button" class="qbtn">chmod 755 file</button>
+          <button type="button" class="qbtn">history</button>
+        </div>
         <div id="sandbox-wrap">
           <div class="tbar"><span class="tbar-title">student@moshell:~</span><span class="tbar-tag">live sandbox</span></div>
           <div id="term-out"></div>
@@ -613,16 +631,27 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
             <span class="hist-nav">↑↓ history</span>
           </div>
         </div>
+        <div id="ms-panel">
+          <h2>Lesson 01 · verified practice</h2>
+          <p id="ms-sub">Do these in the sandbox above. Each ticks off when the machine reaches the goal — not by clicking.</p>
+          <div id="ms-bar"><i></i></div>
+          <div id="ms-list"></div>
+          <div id="ms-done"><b>Verified ✓</b> — Lesson 01 marked complete by what you did, not what you clicked.</div>
+          <button id="ms-reset" type="button">Reset practice</button>
+        </div>
       </section>
       <p class="hero-proof">Prefer a real VM? <a href="#setup">VirtualBox notes</a></p>
     </div>
     <div class="hero-spots">
-      <a href="netrun.html" class="spot">
-        <span class="spot-kicker">SSH hacking simulator · highlighted</span>
-        <span class="spot-title">NETRUN</span>
-        <p>Break into a network through default credentials, weak SSH, SUID binaries, and a rogue cron job. The attack track is free. The defense walkthrough is a PDF in Pro, or $5 on its own.</p>
-        <span class="spot-go"><span class="spot-price">$5</span>Open NETRUN</span>
-      </a>
+      <div class="spot" id="netrun-card">
+        <a href="netrun.html" class="spot-link">
+          <span class="spot-kicker">SSH hacking simulator · highlighted</span>
+          <span class="spot-title">NETRUN</span>
+          <p>Break into a network through default credentials, weak SSH, SUID binaries, and a rogue cron job. The attack track is free. The defense walkthrough is a PDF in Pro, or $5 on its own.</p>
+          <span class="spot-go"><span class="spot-price note">Free game · $5 walkthrough</span>Open NETRUN</span>
+        </a>
+        <a class="spot-buy" href="https://moshell.gumroad.com/l/ohmtuq" target="_blank" rel="noopener">Get the NETRUN walkthrough — $5</a>
+      </div>
       <a href="quiz.html" class="spot">
         <span class="spot-kicker">Linux trivia challenge · highlighted</span>
         <span class="spot-title">Trivia</span>
@@ -863,6 +892,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
     <a href="privacy.html">Privacy Notice</a>
     <a href="terms.html">Terms of sale</a>
     <a href="https://moshell.gumroad.com">Gumroad store</a>
+    <a href="https://github.com/KingMo87">Help on GitHub</a>
   </p>
 </footer>
 
@@ -897,7 +927,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
 </div>
 
 <!-- TOAST -->
-<div id="toast">Copied!</div>
+<div id="toast" role="status" aria-live="polite" aria-hidden="true">Copied!</div>
 
 <script>
 // ═══════════════════════════════════════════════
@@ -1233,13 +1263,10 @@ function lessonCard(l){
   const locked = isLocked(l.id);
   const el = document.createElement('div');
   el.className = 'lesson-card' + (done ? ' done' : '') + (locked ? ' locked' : '');
-  el.setAttribute('role', 'button');
-  el.tabIndex = 0;
-  el.setAttribute('aria-label', (locked ? 'Pro lesson. ' : '') + 'Lesson ' + l.num + ': ' + l.title);
   const open = () => openLesson(l.id);
-  el.onclick = open;
-  el.addEventListener('keydown', e => {
-    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); }
+  el.addEventListener('click', e => {
+    if(e.target.closest('a')) return;
+    open();
   });
   const [dc,dl] = DIFFMAP[l.diff].split(' ');
   el.innerHTML = `
@@ -1255,8 +1282,8 @@ function lessonCard(l){
       <div class="ltags">${l.tags.map(t=>{const[c,n]=t.split(':');return`<span class="ltag ${TAGMAP[c]||'tg'}">${n}</span>`}).join('')}</div>
       <div class="lcard-footer">
         <div class="lprog-wrap"><div class="lprog-fill" style="width:${done?'100':'0'}%"></div></div>
-        <span class="l-open-btn">${locked ? 'Get the PDF' : done ? 'Review' : 'Open lab'}</span>
-        ${LESSON_PAGES[l.id] ? `<a class="lesson-read" href="${LESSON_PAGES[l.id]}" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">Read page</a>` : ''}
+        <button type="button" class="l-open-btn">${locked ? 'Get the PDF' : done ? 'Review' : 'Open lab'}</button>
+        ${LESSON_PAGES[l.id] ? `<a class="lesson-read" href="${LESSON_PAGES[l.id]}">Read page</a>` : ''}
         <div class="lcheck">${locked ? '' : (done?'✓':'')}</div>
       </div>`;
   return el;
@@ -1350,7 +1377,7 @@ function openLesson(id){
       <span class="modal-code-label">bash</span>
       <button class="copy-btn" onclick="copyCode(this)">COPY</button>
     </div>
-    <pre>${syntaxHL(l.content.code)}</pre>
+    <pre tabindex="0" aria-label="Practice commands">${syntaxHL(l.content.code)}</pre>
   </div>`;
   if(l.content.exercise){
     html += `<h3>Exercise</h3><p style="background:var(--green-bg);border:1px solid var(--green2);border-radius:var(--r);padding:.9rem 1rem;color:var(--text2)">${l.content.exercise}</p>`;
@@ -2246,10 +2273,13 @@ document.getElementById('sandbox-wrap').addEventListener('click',()=>document.ge
 // QUICK BUTTONS
 function renderQuickBtns(){
   const w = document.getElementById('quick-btns');
+  const bind = b => { b.onclick=()=>{ document.getElementById('ti').value=b.textContent; document.getElementById('ti').focus(); }; };
+  const existing = w.querySelectorAll('button');
+  if(existing.length){ existing.forEach(bind); return; }
   QUICKCMDS.forEach(cmd=>{
     const b = document.createElement('button');
-    b.className='qbtn'; b.textContent=cmd;
-    b.onclick=()=>{ document.getElementById('ti').value=cmd; document.getElementById('ti').focus(); };
+    b.className='qbtn'; b.type='button'; b.textContent=cmd;
+    bind(b);
     w.appendChild(b);
   });
 }
@@ -2352,8 +2382,9 @@ window.addEventListener('scroll',()=>{
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
+  t.removeAttribute('aria-hidden');
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
+  setTimeout(()=>{ t.classList.remove('show'); t.setAttribute('aria-hidden','true'); },2200);
 }
 function celebrateLessonComplete(lessonTitle){
   let fx = document.getElementById('complete-fx');
