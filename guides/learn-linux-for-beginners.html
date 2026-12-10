@@ -80,7 +80,7 @@ a{color:inherit}
 .top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
 .logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
 .logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
-.top ul{display:flex;flex-wrap:wrap;gap:.15rem .9rem;list-style:none}
+.top ul{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;list-style:none;margin:0;padding:0;min-width:0}
 .top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
 .top .logo{color:var(--text)}
 .top ul a:hover{color:var(--text)}
@@ -94,12 +94,12 @@ h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem
 h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
 p{color:var(--text2);margin:.7rem 0}
 p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
-ul,ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+main ul,main ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
 li{overflow-wrap:anywhere}
 code,pre{font-family:var(--mono)}
 .cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
 .cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
-.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
 .exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
 .lab-row{margin:1.2rem 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
@@ -122,20 +122,34 @@ code,pre{font-family:var(--mono)}
 footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
 footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
 .foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+
+.nav-toggle{display:none;min-height:44px;min-width:44px;align-items:center;justify-content:center;background:transparent;border:2px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--text)}
+.nav-drawer{display:contents}
+@media(max-width:640px){
+  .top{flex-wrap:nowrap;position:sticky}
+  .nav-toggle{display:inline-flex}
+  .nav-drawer{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(8,10,14,.96);border-bottom:1px solid var(--border);padding:.75rem var(--gut-r) 1rem var(--gut);backdrop-filter:blur(16px)}
+  .top.is-open .nav-drawer{display:flex}
+  .top.is-open ul{flex-direction:column;align-items:flex-start;width:100%}
+}
 @media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
 
 </style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<nav class="top">
-  <a class="logo" href="../index.html" aria-label="MOSHELL LINUX home"><b>MOSHELL</b><small>LINUX</small></a>
+<nav class="top" id="site-nav">
+  <a class="logo" href="../index.html"><b>MOSHELL</b><small>LINUX</small></a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
+  <div class="nav-drawer" id="nav-drawer">
   <ul>
     <li><a href="../index.html#lessons">Lessons</a></li>
     <li><a href="../guides/learn-linux-for-beginners.html">Guide</a></li>
     <li><a href="../index.html#sandbox">Lab</a></li>
     <li><a href="../sales.html">Pro — $37</a></li>
   </ul>
+  </div>
 </nav>
 <main id="content">
   <nav class="crumbs" aria-label="Breadcrumb">
@@ -183,6 +197,11 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
 <p>Lessons 1 through 6 are free on this site, in the browser and on the reading pages linked above. Lessons 7 through 14 are not published here as full lessons. They are PDFs in the <a href="https://moshell.gumroad.com/l/odlbsr">MOSHELL Full Bundle</a>, one payment of $37 on Gumroad. The previews already on the site name the topics: networking and SSH keys, a first bash script and cron, VirtualBox networking modes, an Nginx server, logs, disks and mounts, Docker, and Docker Compose. <a href="../lessons/06-package-management.html">The lesson 6 page</a> lists each preview and links the bundle. The $17 workbook is a separate PDF and does not include lessons 7–14.</p>
 <p>If you are still on lesson 1, leave the bundle alone. Do the six free lessons in order, then decide. The <a href="../sales.html">sales page</a> compares the free lab, the workbook, and the bundle.</p>
   <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=1">Open the interactive lab</a></p>
+  <aside class="bridge">
+    <h2>Next: lessons 7–14 in the Full Bundle ($37)</h2>
+    <p>Lessons 1–6 stay free on this site. Lessons 7–14 are the PDFs in the Full Bundle, one payment of $37 on Gumroad.</p>
+    <a class="btn btn-g" href="https://moshell.gumroad.com/l/odlbsr">Get the Full Bundle — $37</a>
+  </aside>
   <section class="signup" id="signup" aria-labelledby="signup-title">
   <h2 id="signup-title">Get free Linux lessons by email</h2>
   <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
@@ -209,7 +228,22 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
     <a href="../privacy.html">Privacy Notice</a>
     <a href="../terms.html">Terms of sale</a>
     <a href="https://moshell.gumroad.com">Gumroad store</a>
+    <a href="https://github.com/KingMo87">Help on GitHub</a>
   </p>
 </footer>
+<script>
+(function(){
+  var nav = document.getElementById('site-nav');
+  var btn = document.getElementById('nav-toggle');
+  if(!nav || !btn) return;
+  function close(){ nav.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+})();
+</script>
 </body>
 </html>

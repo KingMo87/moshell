@@ -192,7 +192,7 @@ function showEmailGate(lessonId) {
       <p class="rw-desc">Enter your email to download this badge and get an update when new lessons come out.</p>
       <form class="rw-form" onsubmit="handleEmailSubmit(event, ${lessonId})">
         <label for="rw-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
-        <input id="rw-email" class="rw-input" type="email" placeholder="you@example.com" required autocomplete="email">
+        <input id="rw-email" class="rw-input" type="email" placeholder="Your email" required autocomplete="email">
         <button type="submit" class="rw-btn">Save badge →</button>
       </form>
       <button type="button" class="rw-ghost" onclick="document.getElementById('email-gate-modal').remove()">Maybe later</button>
