@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NETRUN: Free SSH Hacking Game for Linux Practice</title>
 <link rel="canonical" href="https://moshellinux.com/netrun.html">
+<meta name="robots" content="index, follow">
 <meta name="description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MOSHELL Linux Platform">
@@ -12,6 +13,11 @@
 <meta property="og:description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
 <meta property="og:url" content="https://moshellinux.com/netrun.html">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NETRUN: Free SSH Hacking Game for Linux Practice">
 <meta name="twitter:description" content="Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.">
@@ -35,6 +41,45 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230c0e12'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e8edf4'/></svg>">
 <meta name="theme-color" content="#0c0e12">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "NETRUN: Free SSH hacking game for Linux practice",
+      "description": "Free browser SSH game for Linux privilege-escalation practice. Break into a fake network. The defense walkthrough is a PDF on Gumroad.",
+      "url": "https://moshellinux.com/netrun.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Simulation",
+      "educationalLevel": "Intermediate",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moshellinux.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NETRUN",
+          "item": "https://moshellinux.com/netrun.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   /* NETRUN — Field Manual chrome around an amber CRT terminal.
      The terminal keeps the game's amber phosphor look; everything around it
@@ -94,7 +139,7 @@
     border:1px solid var(--border2);background:var(--surface);padding:10px 16px;border-radius:10px;
   }
   .brand{display:flex;flex-direction:column;min-width:0}
-  .logo{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--text)}
+  .logo{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1;letter-spacing:.05em;text-transform:uppercase;color:var(--text);margin:0}
   .logo b{color:var(--text)}
   .logo span{color:var(--signal)}
   .tag{font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.03em;margin-top:3px}
@@ -310,8 +355,8 @@
 <div id="crt" class="wrap">
   <header class="bar">
     <div class="brand">
-      <div class="logo"><b>NETRUN</b> <span>//</span> MOSHELL</div>
-      <div class="tag">SSH infiltration &amp; privilege-escalation sim</div>
+      <h1 class="logo">NETRUN <span>//</span> MOSHELL</h1>
+      <p class="tag">SSH infiltration &amp; privilege-escalation sim</p>
     </div>
     <div class="stats">
       <span>SCORE <b id="score">0</b></span>
@@ -345,7 +390,10 @@
     </div>
   </div>
   <div id="mobMissions"></div>
-  <footer class="site-foot"><a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a></footer>
+  <noscript>
+    <p>NETRUN needs JavaScript. Read <a href="lessons/01-shell-and-navigation.html">Lesson 01</a> or the <a href="guides/learn-linux-for-beginners.html">beginner Linux guide</a> if you want the free lessons instead.</p>
+  </noscript>
+  <footer class="site-foot"><a href="index.html">MOSHELL lessons</a> · <a href="guides/linux-beginner-faq.html">FAQ</a> · <a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a></footer>
 </div>
 
 <script>

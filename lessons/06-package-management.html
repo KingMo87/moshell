@@ -16,7 +16,7 @@
   });
 </script>
 <script src="../moshell-analytics.js"></script>
-<title>Linux Package Management for Beginners | L06</title>
+<title>Linux Package Management for Beginners | Lesson 06</title>
 <meta name="description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
 <meta name="author" content="MOSHELL Linux Platform">
 <meta name="robots" content="index, follow">
@@ -24,46 +24,69 @@
 <link rel="canonical" href="https://moshellinux.com/lessons/06-package-management.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MOSHELL Linux Platform">
-<meta property="og:title" content="Linux Package Management for Beginners | L06">
+<meta property="og:title" content="Linux Package Management for Beginners | Lesson 06">
 <meta property="og:description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
 <meta property="og:url" content="https://moshellinux.com/lessons/06-package-management.html">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Linux Package Management for Beginners | L06">
+<meta name="twitter:title" content="Linux Package Management for Beginners | Lesson 06">
 <meta name="twitter:description" content="Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.">
 <meta name="twitter:image" content="https://moshellinux.com/cover.png">
 <link rel="prev" href="05-processes-and-system-info.html">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": [
-    "Course",
-    "LearningResource"
-  ],
-  "name": "Lesson 06: Package Management",
-  "description": "Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.",
-  "url": "https://moshellinux.com/lessons/06-package-management.html",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "educationalLevel": "Intermediate",
-  "learningResourceType": "Lesson",
-  "teaches": "apt vs apt-get. Installing, updating, removing packages. dpkg basics. PPAs and snap.",
-  "courseCode": "L06",
-  "provider": {
-    "@type": "Organization",
-    "name": "MOSHELL Linux",
-    "url": "https://moshellinux.com/"
-  },
-  "isPartOf": {
-    "@type": "Course",
-    "name": "MOSHELL Linux Platform",
-    "url": "https://moshellinux.com/",
-    "provider": {
-      "@type": "Organization",
-      "name": "MOSHELL Linux",
-      "url": "https://moshellinux.com/"
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Lesson 06: Package Management",
+      "description": "Install and remove Linux software as a beginner with apt and dpkg. Update package lists first, then practice install and purge in this free lesson.",
+      "url": "https://moshellinux.com/lessons/06-package-management.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Intermediate",
+      "learningResourceType": "Lesson",
+      "teaches": "Install, update, and remove packages with apt and dpkg on Ubuntu.",
+      "educationalUse": "instruction",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "MOSHELL Linux free lessons",
+        "url": "https://moshellinux.com/",
+        "provider": {
+          "@type": "Organization",
+          "name": "MOSHELL Linux",
+          "url": "https://moshellinux.com/"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moshellinux.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lesson 06",
+          "item": "https://moshellinux.com/lessons/06-package-management.html"
+        }
+      ]
     }
-  }
+  ]
 }
 </script>
 <link rel="icon" href="../favicon.ico">
@@ -227,6 +250,7 @@ dpkg -l | grep nginx</code></pre>
   <p class="exercise">Install htop with apt. Run it. Then purge it. Use dpkg -l before and after to confirm installation and removal.</p>
   <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=6">Open the interactive lab</a></p>
   <p>New to the shell? Read <a href="../guides/learn-linux-for-beginners.html">Learn Linux for beginners</a> or <a href="../guides/practice-linux-commands.html">how to practice the commands</a>.</p>
+  <p>Keep the <a href="../guides/linux-command-cheatsheet.html">Linux command cheatsheet</a> open, or read the <a href="../guides/linux-beginner-faq.html">beginner FAQ</a> and the <a href="../guides/install-ubuntu-on-virtualbox.html">VirtualBox setup guide</a>.</p>
   <nav class="pager" aria-label="Lesson">
     <a href="05-processes-and-system-info.html"><span>Previous</span>Lesson 05: Processes &amp; System Info</a>
     <a href="#lessons-7-14"><span>Next</span>Lessons 7–14 in the Full Bundle</a>
@@ -329,6 +353,9 @@ dpkg -l | grep nginx</code></pre>
     <a href="../index.html">Home</a>
     <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
     <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="../guides/linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="../guides/linux-beginner-faq.html">FAQ</a>
+    <a href="../guides/install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
     <a href="../sales.html">Pro</a>
     <a href="../user-agreement.html">User Agreement</a>
     <a href="../privacy.html">Privacy Notice</a>

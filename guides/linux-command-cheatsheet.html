@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
+</script>
+<script src="../moshell-analytics.js"></script>
+<title>Linux Command Cheatsheet for Beginners | MOSHELL</title>
+<meta name="description" content="Beginner Linux command cheatsheet: pwd, ls, cd, files, chmod, ps, apt-related tools, networking, grep, and pipes. Free reference from MOSHELL.">
+<meta name="author" content="MOSHELL Linux Platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101218">
+<link rel="canonical" href="https://moshellinux.com/guides/linux-command-cheatsheet.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="Linux Command Cheatsheet for Beginners | MOSHELL">
+<meta property="og:description" content="Beginner Linux command cheatsheet: pwd, ls, cd, files, chmod, ps, apt-related tools, networking, grep, and pipes. Free reference from MOSHELL.">
+<meta property="og:url" content="https://moshellinux.com/guides/linux-command-cheatsheet.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linux Command Cheatsheet for Beginners | MOSHELL">
+<meta name="twitter:description" content="Beginner Linux command cheatsheet: pwd, ls, cd, files, chmod, ps, apt-related tools, networking, grep, and pipes. Free reference from MOSHELL.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Linux command cheatsheet for beginners",
+      "description": "A beginner Linux command cheatsheet covering navigation, files, permissions, processes, networking, and text tools.",
+      "url": "https://moshellinux.com/guides/linux-command-cheatsheet.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner",
+      "learningResourceType": "Reference",
+      "teaches": "Common Linux commands for navigation, files, permissions, processes, networking, and text",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://moshellinux.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Linux command cheatsheet", "item": "https://moshellinux.com/guides/linux-command-cheatsheet.html"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<style>
+
+:root{
+  --bg:#101218;--bg2:#161920;--bg3:#0b0d11;--surface:#1a1e26;--border:#2c3340;--border2:#3c4554;
+  --green:#e2b657;--green2:#c99a3a;--green-bg:#2a2210;--cyan:#8ec4d4;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;
+  --on-accent:#0b0d11;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+@media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -12%,rgba(226,182,87,.10),transparent 55%),radial-gradient(700px 380px at 0% 8%,rgba(142,196,212,.05),transparent 46%),var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:20;background:var(--green);color:var(--on-accent);padding:10px 14px;font-weight:700;border-radius:10px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
+.logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
+.logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
+.top ul{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;list-style:none;margin:0;padding:0;min-width:0}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
+.top .logo{color:var(--text)}
+.top ul a:hover{color:var(--text)}
+main{max-width:46rem;margin:0 auto;padding:1.6rem var(--gut-r) 3.2rem var(--gut)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:1rem}
+.crumbs a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 .8rem}
+.lede{font-size:1.12rem;color:var(--text2);margin-bottom:1rem}
+h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2;margin:1.8rem 0 .55rem}
+h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
+p{color:var(--text2);margin:.7rem 0}
+p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+main ul,main ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+li{overflow-wrap:anywhere}
+code,pre{font-family:var(--mono)}
+.cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+.exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
+.lab-row{margin:1.2rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
+.btn-g{background:var(--green);color:var(--on-accent)}
+.btn-g:hover{background:var(--green2)}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:1.4rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.pager a{flex:1 1 12rem;display:flex;flex-direction:column;gap:.15rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--border2);border-radius:12px;text-decoration:none;color:var(--text)}
+.pager a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pager a:hover{border-color:var(--green)}
+.bridge{margin:1.6rem 0;padding:1rem 1rem 1.2rem;border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,rgba(226,182,87,.14),rgba(226,182,87,.04) 40%,var(--surface))}
+.bridge h2{margin-top:.2rem}
+.bridge .btn{margin-top:.6rem}
+.signup{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.signup form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem;margin-top:.8rem}
+.signup label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:10px;font:inherit}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup button{border:0;cursor:pointer;font:inherit}
+.note{color:var(--text3);font-size:.95rem}
+footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+
+.nav-toggle{display:none;min-height:44px;min-width:44px;align-items:center;justify-content:center;background:transparent;border:2px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--text)}
+.nav-drawer{display:contents}
+@media(max-width:640px){
+  .top{flex-wrap:nowrap;position:sticky}
+  .nav-toggle{display:inline-flex}
+  .nav-drawer{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(8,10,14,.96);border-bottom:1px solid var(--border);padding:.75rem var(--gut-r) 1rem var(--gut);backdrop-filter:blur(16px)}
+  .top.is-open .nav-drawer{display:flex}
+  .top.is-open ul{flex-direction:column;align-items:flex-start;width:100%}
+}
+@media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
+
+
+.cmd-table{width:100%;border-collapse:collapse;margin:.5rem 0 1.3rem;font-size:.98rem}
+.cmd-table th,.cmd-table td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text2)}
+.cmd-table th{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);font-weight:500}
+.cmd-table code{color:var(--green);font-size:.9em}
+.faq dt{font-weight:700;color:var(--text);margin-top:1.1rem}
+.faq dd{margin:.35rem 0 0;color:var(--text2)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top" id="site-nav">
+  <a class="logo" href="../index.html"><b>MOSHELL</b><small>LINUX</small></a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
+  <div class="nav-drawer" id="nav-drawer">
+  <ul>
+    <li><a href="../index.html#lessons">Lessons</a></li>
+    <li><a href="learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="linux-command-cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="../index.html#sandbox">Lab</a></li>
+    <li><a href="../sales.html">Pro — $37</a></li>
+  </ul>
+  </div>
+</nav>
+<main id="content">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Linux command cheatsheet</span>
+  </nav>
+  <p class="kicker">MOSHELL Linux · command reference · free</p>
+  <h1>Linux command cheatsheet for beginners</h1>
+<p class="lede">A beginner Linux command cheatsheet for the shell, files, permissions, processes, networking, and text tools. These are the same commands as the MOSHELL homepage reference. Use them with the free lessons, then try them in the browser lab or on an Ubuntu VM.</p>
+<p>Clicking a command on the <a href="../index.html#cheatsheet">homepage cheatsheet</a> pastes it into the sandbox. This page is the same list in plain HTML, so you can read it, print it, or search it without running the lab.</p>
+<p>If a command is new, start with <a href="../lessons/01-shell-and-navigation.html">Lesson 01</a> and the <a href="learn-linux-for-beginners.html">beginner guide</a>. Practice method is on <a href="practice-linux-commands.html">how to practice Linux commands</a>.</p>
+<h2>Navigation</h2>
+<h3>Moving Around</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>print working directory</td></tr>
+<tr><td><code>cd /path</code></td><td>change directory</td></tr>
+<tr><td><code>cd ~</code></td><td>go home</td></tr>
+<tr><td><code>cd -</code></td><td>go to previous dir</td></tr>
+<tr><td><code>cd ..</code></td><td>go up one level</td></tr>
+<tr><td><code>ls -la</code></td><td>all files, long format</td></tr>
+<tr><td><code>ls -lh</code></td><td>human-readable sizes</td></tr>
+<tr><td><code>tree</code></td><td>visual directory tree</td></tr>
+</tbody></table>
+<h3>Finding</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>find / -name foo</code></td><td>find by name</td></tr>
+<tr><td><code>find . -type f</code></td><td>find files only</td></tr>
+<tr><td><code>locate foo</code></td><td>fast name search</td></tr>
+<tr><td><code>which bash</code></td><td>find binary path</td></tr>
+<tr><td><code>whereis ls</code></td><td>binary + man location</td></tr>
+<tr><td><code>type ls</code></td><td>how shell resolves it</td></tr>
+</tbody></table>
+<h2>Files</h2>
+<h3>Create & Delete</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>touch file.txt</code></td><td>create empty file</td></tr>
+<tr><td><code>mkdir -p a/b/c</code></td><td>create nested dirs</td></tr>
+<tr><td><code>rm file</code></td><td>delete file (permanent)</td></tr>
+<tr><td><code>rm -rf dir/</code></td><td>delete dir recursively</td></tr>
+<tr><td><code>shred -u file</code></td><td>secure delete</td></tr>
+<tr><td><code>stat file</code></td><td>file metadata</td></tr>
+</tbody></table>
+<h3>Copy & Move</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>cp src dst</code></td><td>copy file</td></tr>
+<tr><td><code>cp -r src/ dst/</code></td><td>copy dir</td></tr>
+<tr><td><code>mv src dst</code></td><td>move or rename</td></tr>
+<tr><td><code>ln -s src link</code></td><td>create symlink</td></tr>
+<tr><td><code>rsync -av src/ dst/</code></td><td>sync dirs</td></tr>
+<tr><td><code>tar -czf out.tar.gz dir/</code></td><td>compress dir</td></tr>
+</tbody></table>
+<h2>Permissions</h2>
+<h3>chmod</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>chmod 755 file</code></td><td>rwxr-xr-x</td></tr>
+<tr><td><code>chmod 644 file</code></td><td>rw-r--r--</td></tr>
+<tr><td><code>chmod 600 file</code></td><td>rw------- (private)</td></tr>
+<tr><td><code>chmod +x file</code></td><td>add execute bit</td></tr>
+<tr><td><code>chmod -R 644 dir/</code></td><td>recursive</td></tr>
+<tr><td><code>umask 022</code></td><td>default mask</td></tr>
+</tbody></table>
+<h3>Ownership</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>chown user file</code></td><td>change owner</td></tr>
+<tr><td><code>chown user:grp file</code></td><td>owner + group</td></tr>
+<tr><td><code>chgrp grp file</code></td><td>group only</td></tr>
+<tr><td><code>sudo su -</code></td><td>become root</td></tr>
+<tr><td><code>id</code></td><td>show user+groups</td></tr>
+<tr><td><code>groups</code></td><td>list groups</td></tr>
+</tbody></table>
+<h2>Processes</h2>
+<h3>View</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>ps aux</code></td><td>all processes</td></tr>
+<tr><td><code>pgrep nginx</code></td><td>find PID by name</td></tr>
+<tr><td><code>top</code></td><td>real-time view</td></tr>
+<tr><td><code>htop</code></td><td>interactive top</td></tr>
+<tr><td><code>pstree</code></td><td>process tree</td></tr>
+<tr><td><code>lsof -p PID</code></td><td>files by process</td></tr>
+</tbody></table>
+<h3>Control</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>kill PID</code></td><td>SIGTERM (polite)</td></tr>
+<tr><td><code>kill -9 PID</code></td><td>SIGKILL (force)</td></tr>
+<tr><td><code>killall name</code></td><td>kill by name</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>suspend process</td></tr>
+<tr><td><code>bg / fg</code></td><td>background/foreground</td></tr>
+<tr><td><code>nohup cmd &amp;</code></td><td>run detached</td></tr>
+</tbody></table>
+<h2>Networking</h2>
+<h3>Interfaces</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>ip a</code></td><td>show addresses</td></tr>
+<tr><td><code>ip r</code></td><td>routing table</td></tr>
+<tr><td><code>ss -tuln</code></td><td>listening ports</td></tr>
+<tr><td><code>netstat -an</code></td><td>all connections</td></tr>
+<tr><td><code>ip link show</code></td><td>link layer</td></tr>
+<tr><td><code>ifconfig</code></td><td>legacy interfaces</td></tr>
+</tbody></table>
+<h3>Diagnostics</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>ping -c 4 host</code></td><td>test reachability</td></tr>
+<tr><td><code>traceroute host</code></td><td>trace path</td></tr>
+<tr><td><code>dig domain</code></td><td>DNS query</td></tr>
+<tr><td><code>nslookup domain</code></td><td>DNS lookup</td></tr>
+<tr><td><code>curl -I url</code></td><td>HTTP headers</td></tr>
+<tr><td><code>wget url</code></td><td>download file</td></tr>
+</tbody></table>
+<h2>Text Tools</h2>
+<h3>View & Search</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>cat file</code></td><td>print file</td></tr>
+<tr><td><code>less file</code></td><td>paged view</td></tr>
+<tr><td><code>head -n 20 file</code></td><td>first 20 lines</td></tr>
+<tr><td><code>tail -f file</code></td><td>follow live</td></tr>
+<tr><td><code>grep -r "pat" .</code></td><td>recursive search</td></tr>
+<tr><td><code>grep -i "pat" file</code></td><td>case insensitive</td></tr>
+</tbody></table>
+<h3>Transform</h3>
+<table class="cmd-table"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>sort file</code></td><td>sort lines</td></tr>
+<tr><td><code>uniq -c</code></td><td>count duplicates</td></tr>
+<tr><td><code>wc -l file</code></td><td>count lines</td></tr>
+<tr><td><code>awk '{print $2}'</code></td><td>print column 2</td></tr>
+<tr><td><code>sed 's/a/b/g'</code></td><td>replace all a→b</td></tr>
+<tr><td><code>cut -d: -f1</code></td><td>cut by delimiter</td></tr>
+</tbody></table>
+<h2>Where to type these</h2>
+<p>The <a href="../index.html#sandbox">browser sandbox</a> simulates the commands the free lessons use. It is not a Linux kernel. apt, kill, and disk commands become real on an Ubuntu Server VM. Setup is on the <a href="install-ubuntu-on-virtualbox.html">VirtualBox and Ubuntu install guide</a>.</p>
+<p class="lab-row"><a class="btn btn-g" href="../index.html#sandbox">Open the sandbox</a></p>
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get free Linux lessons by email</h2>
+  <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  <form action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="note">Free follow. Submitting opens Gumroad's confirmation page.</p>
+</section>
+</main>
+<footer>
+  <div>
+    <p><span class="logo"><b>MOSHELL</b><small>LINUX</small></span></p>
+    <p>© 2026 MOSHELL Linux. All rights reserved.</p>
+  </div>
+  <p class="foot-links">
+    <a href="../index.html">Home</a>
+    <a href="learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="practice-linux-commands.html">Practice</a>
+    <a href="linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="linux-beginner-faq.html">FAQ</a>
+    <a href="install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
+    <a href="../sales.html">Pro</a>
+    <a href="../user-agreement.html">User Agreement</a>
+    <a href="../privacy.html">Privacy Notice</a>
+    <a href="../terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
+    <a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a>
+  </p>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('site-nav');
+  var btn = document.getElementById('nav-toggle');
+  if(!nav || !btn) return;
+  function close(){ nav.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>

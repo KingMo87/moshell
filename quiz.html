@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Linux Trivia: 100 Free Questions | MOSHELL</title>
 <link rel="canonical" href="https://moshellinux.com/quiz.html">
+<meta name="robots" content="index, follow">
 <meta name="description" content="100 free Linux trivia questions, from first commands through Docker. Practice for beginners and career-changers, right in the browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MOSHELL Linux Platform">
@@ -12,6 +13,11 @@
 <meta property="og:description" content="100 free Linux trivia questions, from first commands through Docker. Practice for beginners and career-changers, right in the browser.">
 <meta property="og:url" content="https://moshellinux.com/quiz.html">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux Trivia: 100 Free Questions | MOSHELL">
 <meta name="twitter:description" content="100 free Linux trivia questions, from first commands through Docker. Practice for beginners and career-changers, right in the browser.">
@@ -35,6 +41,45 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230c0e12'/><path d='M22 30l22 20-22 20' fill='none' stroke='%23e2b657' stroke-width='10'/><rect x='50' y='64' width='30' height='9' fill='%23e8edf4'/></svg>">
 <meta name="theme-color" content="#0c0e12">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Linux Trivia: 100 free questions",
+      "description": "100 free Linux trivia questions, from first commands through Docker. Practice for beginners and career-changers, right in the browser.",
+      "url": "https://moshellinux.com/quiz.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "learningResourceType": "Quiz",
+      "educationalLevel": "Beginner",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moshellinux.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Linux Trivia",
+          "item": "https://moshellinux.com/quiz.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
   /* MOSHELL Linux Trivia — charcoal lab (same system as index.html) */
   :root{
@@ -165,6 +210,7 @@
   .hero h1{font-family:var(--display);font-weight:650;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.2;margin:0 0 12px}
   .hero h1 .accent{color:var(--signal)}
   .hero p{margin:0;color:var(--text2);font-size:1.08rem;max-width:48ch}
+  .hero p a{color:var(--signal);text-decoration:underline;text-underline-offset:3px}
   .lengths{margin-top:24px;display:grid;gap:10px}
   .lenbtn{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:72px;background:var(--bg3);border:2px solid var(--border2);
     color:var(--text);padding:12px 18px;cursor:pointer;text-align:left}
@@ -275,12 +321,17 @@
       <div class="id"><b>TRIVIA</b> Linux knowledge check</div>
       <div class="ver">100 questions</div>
     </div>
-    <div class="body" id="body"></div>
+    <div class="body" id="body">
+      <div class="hero">
+        <h1>Linux trivia: 100 free questions</h1>
+        <p>Practice Linux from first commands through Docker. The quiz needs JavaScript. You can also start with <a href="lessons/01-shell-and-navigation.html">Lesson 01</a> or the <a href="guides/learn-linux-for-beginners.html">beginner guide</a>.</p>
+      </div>
+    </div>
   </div>
 </div>
 </main>
 <footer class="site-foot">
-  <a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a>
+  <a href="index.html">MOSHELL lessons</a> · <a href="guides/linux-command-cheatsheet.html">Cheatsheet</a> · <a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a>
 </footer>
 
 <script>
