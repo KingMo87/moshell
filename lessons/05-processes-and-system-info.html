@@ -28,6 +28,11 @@
 <meta property="og:description" content="See and stop Linux processes as a beginner. Use ps, top, and kill, then check memory and disk with free and df in this free MOSHELL lesson today.">
 <meta property="og:url" content="https://moshellinux.com/lessons/05-processes-and-system-info.html">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Linux Processes for Beginners | Lesson 05">
 <meta name="twitter:description" content="See and stop Linux processes as a beginner. Use ps, top, and kill, then check memory and disk with free and df in this free MOSHELL lesson today.">
@@ -37,34 +42,52 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": [
-    "Course",
-    "LearningResource"
-  ],
-  "name": "Lesson 05: Processes \u0026 System Info",
-  "description": "See and stop Linux processes as a beginner. Use ps, top, and kill, then check memory and disk with free and df in this free MOSHELL lesson today.",
-  "url": "https://moshellinux.com/lessons/05-processes-and-system-info.html",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "educationalLevel": "Intermediate",
-  "learningResourceType": "Lesson",
-  "teaches": "ps, top, htop, kill, jobs, bg, fg. System monitoring with vmstat and iostat. Signals.",
-  "courseCode": "L05",
-  "provider": {
-    "@type": "Organization",
-    "name": "MOSHELL Linux",
-    "url": "https://moshellinux.com/"
-  },
-  "isPartOf": {
-    "@type": "Course",
-    "name": "MOSHELL Linux Platform",
-    "url": "https://moshellinux.com/",
-    "provider": {
-      "@type": "Organization",
-      "name": "MOSHELL Linux",
-      "url": "https://moshellinux.com/"
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Lesson 05: Processes & System Info",
+      "description": "See and stop Linux processes as a beginner. Use ps, top, and kill, then check memory and disk with free and df in this free MOSHELL lesson today.",
+      "url": "https://moshellinux.com/lessons/05-processes-and-system-info.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner",
+      "learningResourceType": "Lesson",
+      "teaches": "View and stop Linux processes, and check memory and disk.",
+      "educationalUse": "instruction",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      },
+      "isPartOf": {
+        "@type": "Course",
+        "name": "MOSHELL Linux free lessons",
+        "url": "https://moshellinux.com/",
+        "provider": {
+          "@type": "Organization",
+          "name": "MOSHELL Linux",
+          "url": "https://moshellinux.com/"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moshellinux.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Lesson 05",
+          "item": "https://moshellinux.com/lessons/05-processes-and-system-info.html"
+        }
+      ]
     }
-  }
+  ]
 }
 </script>
 <link rel="icon" href="../favicon.ico">
@@ -227,6 +250,7 @@ free -h &amp;&amp; df -h &amp;&amp; uptime</code></pre>
   <p class="exercise">Run sleep 300 &amp; to put a process in the background. Use ps aux | grep sleep to find its PID. Kill it with kill PID. Verify it is gone.</p>
   <p class="lab-row"><a class="btn btn-g" href="../index.html?openLesson=5">Open the interactive lab</a></p>
   <p>New to the shell? Read <a href="../guides/learn-linux-for-beginners.html">Learn Linux for beginners</a> or <a href="../guides/practice-linux-commands.html">how to practice the commands</a>.</p>
+  <p>Keep the <a href="../guides/linux-command-cheatsheet.html">Linux command cheatsheet</a> open, or read the <a href="../guides/linux-beginner-faq.html">beginner FAQ</a> and the <a href="../guides/install-ubuntu-on-virtualbox.html">VirtualBox setup guide</a>.</p>
   <nav class="pager" aria-label="Lesson">
     <a href="04-permissions-and-ownership.html"><span>Previous</span>Lesson 04: Permissions &amp; Ownership</a>
     <a href="06-package-management.html"><span>Next</span>Lesson 06: Package Management</a>
@@ -258,6 +282,9 @@ free -h &amp;&amp; df -h &amp;&amp; uptime</code></pre>
     <a href="../index.html">Home</a>
     <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
     <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="../guides/linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="../guides/linux-beginner-faq.html">FAQ</a>
+    <a href="../guides/install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
     <a href="../sales.html">Pro</a>
     <a href="../user-agreement.html">User Agreement</a>
     <a href="../privacy.html">Privacy Notice</a>

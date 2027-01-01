@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-3ZT815QEJS');
+  window.addEventListener('load', function () {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-3ZT815QEJS';
+    document.head.appendChild(s);
+  });
+</script>
+<script src="../moshell-analytics.js"></script>
+<title>Install Ubuntu Server on VirtualBox | MOSHELL</title>
+<meta name="description" content="Install Ubuntu Server in VirtualBox for Linux practice. Free setup: 2 GB RAM, 20 GB disk, NAT, a clean-install snapshot, and the first commands.">
+<meta name="author" content="MOSHELL Linux Platform">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#101218">
+<link rel="canonical" href="https://moshellinux.com/guides/install-ubuntu-on-virtualbox.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MOSHELL Linux Platform">
+<meta property="og:title" content="Install Ubuntu Server on VirtualBox | MOSHELL">
+<meta property="og:description" content="Install Ubuntu Server in VirtualBox for Linux practice. Free setup: 2 GB RAM, 20 GB disk, NAT, a clean-install snapshot, and the first commands.">
+<meta property="og:url" content="https://moshellinux.com/guides/install-ubuntu-on-virtualbox.html">
+<meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Ubuntu Server on VirtualBox | MOSHELL">
+<meta name="twitter:description" content="Install Ubuntu Server in VirtualBox for Linux practice. Free setup: 2 GB RAM, 20 GB disk, NAT, a clean-install snapshot, and the first commands.">
+<meta name="twitter:image" content="https://moshellinux.com/cover.png">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Install Ubuntu Server on VirtualBox",
+      "description": "Step-by-step guide to install Ubuntu Server in VirtualBox for MOSHELL Linux practice: RAM, disk, ISO, NAT, snapshot, and first commands.",
+      "url": "https://moshellinux.com/guides/install-ubuntu-on-virtualbox.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner",
+      "learningResourceType": "Guide",
+      "teaches": "Install Ubuntu Server in VirtualBox and take a clean snapshot before Linux labs",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Install Ubuntu Server on VirtualBox",
+      "description": "Create a VirtualBox VM, install Ubuntu Server, and take a clean-install snapshot before Linux practice.",
+      "step": [
+        {"@type": "HowToStep", "position": 1, "name": "Download VirtualBox", "text": "Download VirtualBox from virtualbox.org and install it with the default settings."},
+        {"@type": "HowToStep", "position": 2, "name": "Download Ubuntu Server", "text": "Download the Ubuntu Server LTS ISO from ubuntu.com. Use Server, not Desktop."},
+        {"@type": "HowToStep", "position": 3, "name": "Create the VM", "text": "Create a Linux Ubuntu 64-bit VM named moshell-lab with at least 2048 MB RAM and a 20 GB disk."},
+        {"@type": "HowToStep", "position": 4, "name": "Install Ubuntu", "text": "Attach the ISO as a virtual CD, boot, and install Ubuntu Server using an entire virtual disk."},
+        {"@type": "HowToStep", "position": 5, "name": "Leave NAT networking", "text": "Keep the default NAT adapter so the VM can reach the internet."},
+        {"@type": "HowToStep", "position": 6, "name": "Take a snapshot", "text": "Take a VirtualBox snapshot named clean-install before destructive exercises."},
+        {"@type": "HowToStep", "position": 7, "name": "Run first commands", "text": "Run sudo apt update && sudo apt upgrade -y, then ip a."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://moshellinux.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Install Ubuntu on VirtualBox", "item": "https://moshellinux.com/guides/install-ubuntu-on-virtualbox.html"}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap"></noscript>
+<style>
+
+:root{
+  --bg:#101218;--bg2:#161920;--bg3:#0b0d11;--surface:#1a1e26;--border:#2c3340;--border2:#3c4554;
+  --green:#e2b657;--green2:#c99a3a;--green-bg:#2a2210;--cyan:#8ec4d4;--text:#f2eee6;--text2:#b8c0cc;--text3:#7d8694;
+  --on-accent:#0b0d11;
+  --display:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'Source Sans 3','Segoe UI',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:dark;
+}
+@media(min-width:760px){:root{--gut:max(40px,env(safe-area-inset-left,0px));--gut-r:max(40px,env(safe-area-inset-right,0px))}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 520px at 88% -12%,rgba(226,182,87,.10),transparent 55%),radial-gradient(700px 380px at 0% 8%,rgba(142,196,212,.05),transparent 46%),var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-48px;z-index:20;background:var(--green);color:var(--on-accent);padding:10px 14px;font-weight:700;border-radius:10px}
+.skip:focus{top:12px}
+.top{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem 1rem;background:rgba(16,18,24,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.55rem var(--gut-r) .55rem var(--gut)}
+.logo{display:flex;align-items:baseline;gap:.32em;text-decoration:none;color:var(--text)}
+.logo b,.logo small{font-family:var(--display);font-weight:650;font-size:1.6rem;letter-spacing:-.03em;line-height:1}
+.top ul{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.15rem .9rem;list-style:none;margin:0;padding:0;min-width:0}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:var(--text2);text-decoration:none}
+.top .logo{color:var(--text)}
+.top ul a:hover{color:var(--text)}
+main{max-width:46rem;margin:0 auto;padding:1.6rem var(--gut-r) 3.2rem var(--gut)}
+.crumbs{display:flex;flex-wrap:wrap;gap:.35rem .45rem;align-items:center;font-family:var(--mono);font-size:.78rem;color:var(--text3);margin-bottom:1rem}
+.crumbs a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.35rem}
+h1{font-family:var(--display);font-weight:650;font-size:clamp(2rem,6vw,3rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 .8rem}
+.lede{font-size:1.12rem;color:var(--text2);margin-bottom:1rem}
+h2{font-family:var(--display);font-weight:650;font-size:clamp(1.35rem,3vw,1.7rem);letter-spacing:-.02em;line-height:1.2;margin:1.8rem 0 .55rem}
+h3{font-family:var(--display);font-weight:650;font-size:1.15rem;letter-spacing:-.02em;margin:1.15rem 0 .35rem}
+p{color:var(--text2);margin:.7rem 0}
+p a,li a{color:var(--cyan);text-decoration:underline;text-underline-offset:3px}
+main ul,main ol{margin:.4rem 0 .8rem 1.2rem;color:var(--text2);display:flex;flex-direction:column;gap:.35rem}
+li{overflow-wrap:anywhere}
+code,pre{font-family:var(--mono)}
+.cmd{background:var(--bg3);border:2px solid var(--border2);border-radius:10px;margin:1rem 0;overflow:hidden}
+.cmd .bar{padding:8px 14px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.78rem;color:var(--text3);letter-spacing:.05em}
+.cmd pre{padding:1rem 1.1rem;font-size:.88rem;line-height:1.7;overflow-x:auto;color:var(--text);max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+.exercise{background:var(--green-bg);border:1px solid var(--green2);border-radius:10px;padding:.9rem 1rem;color:var(--text2)}
+.lab-row{margin:1.2rem 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;max-width:100%}
+.btn-g{background:var(--green);color:var(--on-accent)}
+.btn-g:hover{background:var(--green2)}
+.pager{display:flex;flex-wrap:wrap;gap:10px;margin:1.4rem 0;padding-top:1rem;border-top:1px solid var(--border)}
+.pager a{flex:1 1 12rem;display:flex;flex-direction:column;gap:.15rem;min-height:48px;padding:.7rem .9rem;border:1px solid var(--border2);border-radius:12px;text-decoration:none;color:var(--text)}
+.pager a span{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.pager a:hover{border-color:var(--green)}
+.bridge{margin:1.6rem 0;padding:1rem 1rem 1.2rem;border:2px solid var(--green);border-radius:16px;background:linear-gradient(180deg,rgba(226,182,87,.14),rgba(226,182,87,.04) 40%,var(--surface))}
+.bridge h2{margin-top:.2rem}
+.bridge .btn{margin-top:.6rem}
+.signup{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+.signup form{display:flex;flex-direction:column;align-items:stretch;gap:10px;max-width:28rem;margin-top:.8rem}
+.signup label{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.signup input{min-height:48px;width:100%;padding:0 14px;background:var(--bg3);color:var(--text);border:2px solid var(--border2);border-radius:10px;font:inherit}
+.signup input:focus{outline:none;border-color:var(--green)}
+.signup button{border:0;cursor:pointer;font:inherit}
+.note{color:var(--text3);font-size:.95rem}
+footer{border-top:1px solid var(--border);background:var(--bg3);padding:1.4rem var(--gut-r) calc(1.4rem + env(safe-area-inset-bottom,0px)) var(--gut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem;font-family:var(--mono);font-size:.82rem;color:var(--text3)}
+footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
+.foot-links{display:flex;flex-wrap:wrap;gap:.35rem 1rem}
+
+.nav-toggle{display:none;min-height:44px;min-width:44px;align-items:center;justify-content:center;background:transparent;border:2px solid var(--border2);color:var(--text);font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border-radius:10px;cursor:pointer}
+.nav-toggle:hover{border-color:var(--text)}
+.nav-drawer{display:contents}
+@media(max-width:640px){
+  .top{flex-wrap:nowrap;position:sticky}
+  .nav-toggle{display:inline-flex}
+  .nav-drawer{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(8,10,14,.96);border-bottom:1px solid var(--border);padding:.75rem var(--gut-r) 1rem var(--gut);backdrop-filter:blur(16px)}
+  .top.is-open .nav-drawer{display:flex}
+  .top.is-open ul{flex-direction:column;align-items:flex-start;width:100%}
+}
+@media(max-width:420px){.logo b,.logo small{font-size:1.35rem}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top" id="site-nav">
+  <a class="logo" href="../index.html"><b>MOSHELL</b><small>LINUX</small></a>
+  <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-drawer">Menu</button>
+  <div class="nav-drawer" id="nav-drawer">
+  <ul>
+    <li><a href="../index.html#lessons">Lessons</a></li>
+    <li><a href="learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="linux-command-cheatsheet.html">Cheatsheet</a></li>
+    <li><a href="../index.html#sandbox">Lab</a></li>
+    <li><a href="../sales.html">Pro — $37</a></li>
+  </ul>
+  </div>
+</nav>
+<main id="content">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Install Ubuntu on VirtualBox</span>
+  </nav>
+  <p class="kicker">MOSHELL Linux · VM setup · free</p>
+  <h1>Install Ubuntu Server on VirtualBox</h1>
+
+<p class="lede">Install Ubuntu Server in VirtualBox so the MOSHELL lessons can run on a real Linux machine. VirtualBox and Ubuntu Server are free. The browser sandbox is enough to start. This VM is for the labs that need a real disk, real apt, and real processes.</p>
+<p>These are the same steps as the VirtualBox notes on the homepage, written as a standalone guide you can keep open next to the installer.</p>
+<h2>What you need</h2>
+<ul>
+<li>A computer that can run VirtualBox, with a few gigabytes of free disk space</li>
+<li>VirtualBox from <a href="https://www.virtualbox.org/wiki/Downloads">virtualbox.org</a></li>
+<li>Ubuntu Server LTS ISO from <a href="https://ubuntu.com/download/server">ubuntu.com</a> — Server, not Desktop</li>
+</ul>
+<p>Give the VM at least 2048 MB of RAM and a 20 GB virtual disk. More is fine. Less makes Ubuntu Server cramped.</p>
+<h2>1. Download VirtualBox</h2>
+<p>Get the latest VirtualBox for Windows, macOS, or Linux. Install it with the default settings.</p>
+<h2>2. Download the Ubuntu Server ISO</h2>
+<p>Use the Server edition. It is lighter than Desktop and puts you in the CLI, which is how the MOSHELL lessons work. Save the <code>.iso</code> somewhere you can find it.</p>
+<h2>3. Create the VM</h2>
+<p>In VirtualBox choose <code>New</code>. Name it <code>moshell-lab</code>. Set the type to Linux and the version to Ubuntu 64-bit. Assign at least <code>2048 MB RAM</code> and a <code>20 GB</code> virtual disk. Leave the other defaults.</p>
+<h2>4. Attach the ISO and install</h2>
+<p>Open Settings → Storage and attach the ISO as a virtual CD. Boot the VM and follow the Ubuntu installer. Accept the defaults. When asked about partitioning, choose <code>Use an Entire Disk</code>. That disk is the virtual disk, not your host computer’s disk.</p>
+<h2>5. Choose a network mode</h2>
+<p><strong>NAT</strong> is the default. The VM shares the host’s connection and can reach the internet. <strong>Bridged</strong> gives the VM its own IP on your LAN. <strong>Host-Only</strong> is an isolated network between host and VM. For a first lab, leave NAT. Lesson 09 in the Pro PDFs covers the other modes.</p>
+<h2>6. Take a snapshot</h2>
+<p>After the first successful boot: <code>Machine → Take Snapshot</code>, named <code>clean-install</code>. Take that snapshot before the delete exercise in Lesson 02 and before the installs in Lesson 06. If you break the VM, restore the snapshot.</p>
+<h2>7. First commands</h2>
+<p>After login, run <code>sudo apt update &amp;&amp; sudo apt upgrade -y</code>. Then run <code>ip a</code> to confirm networking. You can start <a href="../lessons/01-shell-and-navigation.html">Lesson 01</a>.</p>
+<div class="cmd">
+  <div class="bar">bash</div>
+  <pre tabindex="0" aria-label="First commands after install"><code>sudo apt update &amp;&amp; sudo apt upgrade -y
+ip a
+pwd
+ls -la</code></pre>
+</div>
+<h2>If something fails</h2>
+<p>If the VM will not start, confirm virtualization is enabled in the host firmware and that you downloaded the build of VirtualBox that matches the host OS. If Ubuntu cannot see the ISO, attach it again under Settings → Storage. If apt cannot find packages, run <code>sudo apt update</code> first and check that NAT networking is on.</p>
+<p>Practice the commands in the <a href="../index.html#sandbox">browser sandbox</a> while the VM installs. The <a href="linux-command-cheatsheet.html">command cheatsheet</a> lists the ones the free lessons use.</p>
+<p class="lab-row"><a class="btn btn-g" href="../lessons/01-shell-and-navigation.html">Open Lesson 01</a></p>
+
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+  <h2 id="signup-title">Get free Linux lessons by email</h2>
+  <p>Follow MOSHELL on Gumroad. They email a confirmation link. This site does not collect the address.</p>
+  <form action="https://gumroad.com/follow_from_embed_form" method="post">
+    <input type="hidden" name="seller_id" value="1094294589704">
+    <label for="follow-email">Email</label>
+    <input id="follow-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" maxlength="200">
+    <button class="btn btn-g" type="submit">Get free Linux lessons by email</button>
+  </form>
+  <p class="note">Free follow. Submitting opens Gumroad's confirmation page.</p>
+</section>
+</main>
+<footer>
+  <div>
+    <p><span class="logo"><b>MOSHELL</b><small>LINUX</small></span></p>
+    <p>© 2026 MOSHELL Linux. All rights reserved.</p>
+  </div>
+  <p class="foot-links">
+    <a href="../index.html">Home</a>
+    <a href="learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="practice-linux-commands.html">Practice</a>
+    <a href="linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="linux-beginner-faq.html">FAQ</a>
+    <a href="install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
+    <a href="../sales.html">Pro</a>
+    <a href="../user-agreement.html">User Agreement</a>
+    <a href="../privacy.html">Privacy Notice</a>
+    <a href="../terms.html">Terms of sale</a>
+    <a href="https://moshell.gumroad.com">Gumroad store</a>
+    <a href="https://moshell.gumroad.com">Need help? Contact me through Gumroad</a>
+  </p>
+</footer>
+<script>
+(function(){
+  var nav = document.getElementById('site-nav');
+  var btn = document.getElementById('nav-toggle');
+  if(!nav || !btn) return;
+  function close(){ nav.classList.remove('is-open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+})();
+</script>
+</body>
+</html>

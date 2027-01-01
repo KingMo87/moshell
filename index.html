@@ -31,6 +31,11 @@
 <meta property="og:description" content="Practice Linux commands in your browser. Free interactive lessons for beginners and career-changers. No install, from your first shell command to servers.">
 <meta property="og:url" content="https://moshellinux.com/">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta property="og:site_name" content="MOSHELL Linux Platform">
 
 <!-- ---------- TWITTER / X CARD ---------- -->
@@ -44,51 +49,94 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": ["Course", "LearningResource"],
-  "name": "MOSHELL Linux Platform",
-  "alternateName": "MOSHELL",
-  "description": "Browser-based interactive Linux sandbox teaching bash scripting, networking, SSH, Docker, firewalls, and server administration. No install or VM required to start.",
-  "provider": {
-    "@type": "Organization",
-    "name": "MOSHELL Linux",
-    "url": "https://moshellinux.com/",
-    "logo": "https://moshellinux.com/cover.png",
-    "sameAs": [
-      "https://moshell.gumroad.com"
-    ]
-  },
-  "url": "https://moshellinux.com/",
-  "courseMode": "online",
-  "learningResourceType": "Interactive sandbox",
-  "applicationCategory": "EducationalApplication",
-  "keywords": "linux sandbox, browser based linux, interactive linux tutorial, learn linux online",
-  "isAccessibleForFree": true,
-  "inLanguage": "en",
-  "educationalLevel": "Beginner to Advanced",
-  "offers": [
+  "@graph": [
     {
-      "@type": "Offer",
-      "name": "MOSHELL Full Bundle",
-      "price": "37",
-      "priceCurrency": "USD",
-      "url": "https://moshell.gumroad.com/l/odlbsr",
-      "availability": "https://schema.org/InStock"
+      "@type": "Organization",
+      "@id": "https://moshellinux.com/#organization",
+      "name": "MOSHELL Linux",
+      "url": "https://moshellinux.com/",
+      "logo": "https://moshellinux.com/cover.png",
+      "sameAs": [
+        "https://moshell.gumroad.com"
+      ]
     },
     {
-      "@type": "Offer",
-      "name": "Lab Workbook",
-      "price": "17",
-      "priceCurrency": "USD",
-      "url": "https://moshell.gumroad.com/l/fydlcl",
-      "availability": "https://schema.org/InStock"
+      "@type": "WebSite",
+      "@id": "https://moshellinux.com/#website",
+      "name": "MOSHELL Linux",
+      "url": "https://moshellinux.com/",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://moshellinux.com/#organization"
+      },
+      "description": "Free interactive Linux lessons for beginners, with a browser sandbox, command cheatsheet, NETRUN, and trivia."
     },
     {
-      "@type": "Offer",
-      "name": "NETRUN walkthrough",
-      "price": "5",
-      "priceCurrency": "USD",
-      "url": "https://moshell.gumroad.com/l/ohmtuq",
-      "availability": "https://schema.org/InStock"
+      "@type": "Course",
+      "@id": "https://moshellinux.com/#course",
+      "name": "MOSHELL Linux free lessons",
+      "description": "Six free browser lessons covering the Linux shell, files, reading files, permissions, processes, and package management.",
+      "url": "https://moshellinux.com/",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner",
+      "provider": {
+        "@id": "https://moshellinux.com/#organization"
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "Online"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "category": "Free",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "name": "Free MOSHELL Linux lessons",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://moshellinux.com/lessons/01-shell-and-navigation.html",
+          "name": "Lesson 01: The Shell and Navigation"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://moshellinux.com/lessons/02-files-and-directories.html",
+          "name": "Lesson 02: Files and Directories"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://moshellinux.com/lessons/03-reading-and-editing-files.html",
+          "name": "Lesson 03: Reading and Editing Files"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://moshellinux.com/lessons/04-permissions-and-ownership.html",
+          "name": "Lesson 04: Permissions and Ownership"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://moshellinux.com/lessons/05-processes-and-system-info.html",
+          "name": "Lesson 05: Processes and System Info"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://moshellinux.com/lessons/06-package-management.html",
+          "name": "Lesson 06: Package Management"
+        }
+      ]
     }
   ]
 }
@@ -308,6 +356,7 @@ nav{
 .stag .sec{background:none;color:var(--text3);padding:0;font-weight:400}
 .stitle{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:650;line-height:1.15;letter-spacing:-.03em;color:var(--text);margin-bottom:.5rem}
 .ssub{font-size:1.15rem;color:var(--text2);max-width:38em}
+.ssub a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .sh{margin-bottom:2.25rem}
 hr.div{border:none;border-top:1px solid var(--border);margin:0}
 
@@ -682,6 +731,9 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
     <a href="lessons/06-package-management.html">06 · Package Management</a>
     <a href="guides/learn-linux-for-beginners.html">Beginner guide</a>
     <a href="guides/practice-linux-commands.html">Practice guide</a>
+    <a href="guides/linux-command-cheatsheet.html">Command cheatsheet</a>
+    <a href="guides/linux-beginner-faq.html">Beginner FAQ</a>
+    <a href="guides/install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
   </div>
 
   <div id="lesson-progress-indicator">
@@ -701,7 +753,19 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
     <button class="filter-btn" onclick="filterLessons('security',this)">Security</button>
   </div>
 
-  <div id="lessons-grid"></div>
+  <div id="lessons-grid">
+    <noscript>
+      <p>Open a free lesson reading page:</p>
+      <ul>
+        <li><a href="lessons/01-shell-and-navigation.html">Lesson 01: The Shell and Navigation</a></li>
+        <li><a href="lessons/02-files-and-directories.html">Lesson 02: Files and Directories</a></li>
+        <li><a href="lessons/03-reading-and-editing-files.html">Lesson 03: Reading and Editing Files</a></li>
+        <li><a href="lessons/04-permissions-and-ownership.html">Lesson 04: Permissions and Ownership</a></li>
+        <li><a href="lessons/05-processes-and-system-info.html">Lesson 05: Processes and System Info</a></li>
+        <li><a href="lessons/06-package-management.html">Lesson 06: Package Management</a></li>
+      </ul>
+    </noscript>
+  </div>
 </section>
 
 <hr class="div">
@@ -786,11 +850,15 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
 <section class="section" id="cheatsheet">
   <div class="sh">
     <h2 class="stitle">Command cheatsheet</h2>
-    <p class="ssub">Click any command to paste it into the sandbox.</p>
+    <p class="ssub">Click any command to paste it into the sandbox. The same list is on the <a href="guides/linux-command-cheatsheet.html">command cheatsheet page</a>.</p>
   </div>
   <div class="cheat-box">
     <div class="ctabs" id="ctabs"></div>
-    <div id="cpanels"></div>
+    <div id="cpanels">
+      <noscript>
+        <p>JavaScript is off, so the tabbed cheatsheet cannot load. Use the <a href="guides/linux-command-cheatsheet.html">Linux command cheatsheet</a> for the full list.</p>
+      </noscript>
+    </div>
     <div class="cheat-tip">Tip: click any green command to load it into the sandbox. Use Tab for autocomplete in a real terminal.</div>
   </div>
 </section>
@@ -801,7 +869,7 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
 <section class="section" id="setup">
   <div class="sh">
     <h2 class="stitle">VirtualBox notes</h2>
-    <p class="ssub">The recommended setup for following every MOSHELL lesson. It uses VirtualBox and Ubuntu Server, both free and beginner friendly.</p>
+    <p class="ssub">The recommended setup for following every MOSHELL lesson. It uses VirtualBox and Ubuntu Server, both free and beginner friendly. The same steps are on the <a href="guides/install-ubuntu-on-virtualbox.html">VirtualBox setup guide</a>.</p>
   </div>
   <div class="setup-steps">
     <div class="vstep"><div class="vnum">1</div><div class="vcontent"><div class="vtitle">Download VirtualBox</div><div class="vbody">Get the latest VirtualBox from <a href="https://www.virtualbox.org/wiki/Downloads" target="_blank" rel="noopener">virtualbox.org</a>. It is free and works on Windows, macOS and Linux. Install with the default settings.</div></div></div>
@@ -887,6 +955,14 @@ body #ms-reset{min-height:48px;border:2px solid var(--border2);color:var(--text2
   </div>
   <p class="foot-links">
     <a href="guides/learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="guides/practice-linux-commands.html">Practice guide</a>
+    <a href="guides/linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="guides/linux-beginner-faq.html">FAQ</a>
+    <a href="guides/install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
+    <a href="lessons/01-shell-and-navigation.html">Lesson 01</a>
+    <a href="netrun.html">NETRUN</a>
+    <a href="quiz.html">Trivia</a>
+    <a href="sales.html">Pro</a>
     <a href="user-agreement.html">User Agreement</a>
     <a href="privacy.html">Privacy Notice</a>
     <a href="terms.html">Terms of sale</a>
@@ -1478,6 +1554,8 @@ function copyCode(btn){
 function renderCheatsheet(){
   const tabsEl = document.getElementById('ctabs');
   const panelsEl = document.getElementById('cpanels');
+  tabsEl.innerHTML = '';
+  panelsEl.innerHTML = '';
   Object.entries(CHEATDATA).forEach(([cat, groups], ci) => {
     const tab = document.createElement('button');
     tab.className = 'ctab' + (ci===0?' on':'');

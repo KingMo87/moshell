@@ -28,6 +28,11 @@
 <meta property="og:description" content="A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.">
 <meta property="og:url" content="https://moshellinux.com/guides/practice-linux-commands.html">
 <meta property="og:image" content="https://moshellinux.com/cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MOSHELL Linux — learn Linux in the browser">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:image:alt" content="MOSHELL Linux — learn Linux in the browser">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Practice Linux Commands for Beginners">
 <meta name="twitter:description" content="A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.">
@@ -36,20 +41,41 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LearningResource",
-  "name": "Practice Linux commands as a beginner",
-  "description": "A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.",
-  "url": "https://moshellinux.com/guides/practice-linux-commands.html",
-  "inLanguage": "en",
-  "isAccessibleForFree": true,
-  "educationalLevel": "Beginner",
-  "learningResourceType": "Guide",
-  "teaches": "How to practice Linux commands in short sessions",
-  "provider": {
-    "@type": "Organization",
-    "name": "MOSHELL Linux",
-    "url": "https://moshellinux.com/"
-  }
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "name": "Practice Linux commands as a beginner",
+      "description": "A practical way for Linux beginners to practice: short sessions, predict the output, use the browser lab, then repeat those commands on an Ubuntu VM.",
+      "url": "https://moshellinux.com/guides/practice-linux-commands.html",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "educationalLevel": "Beginner",
+      "learningResourceType": "Guide",
+      "teaches": "How to practice Linux commands in short sessions",
+      "provider": {
+        "@type": "Organization",
+        "name": "MOSHELL Linux",
+        "url": "https://moshellinux.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://moshellinux.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Practice Linux commands as a beginner",
+          "item": "https://moshellinux.com/guides/practice-linux-commands.html"
+        }
+      ]
+    }
+  ]
 }
 </script>
 <link rel="icon" href="../favicon.ico">
@@ -146,6 +172,7 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
   <ul>
     <li><a href="../index.html#lessons">Lessons</a></li>
     <li><a href="../guides/learn-linux-for-beginners.html">Guide</a></li>
+    <li><a href="linux-command-cheatsheet.html">Cheatsheet</a></li>
     <li><a href="../index.html#sandbox">Lab</a></li>
     <li><a href="../sales.html">Pro — $37</a></li>
   </ul>
@@ -225,8 +252,11 @@ footer a{color:var(--text2);text-decoration:underline;text-underline-offset:3px}
   </div>
   <p class="foot-links">
     <a href="../index.html">Home</a>
-    <a href="../guides/learn-linux-for-beginners.html">Beginner guide</a>
-    <a href="../guides/practice-linux-commands.html">Practice</a>
+    <a href="learn-linux-for-beginners.html">Beginner guide</a>
+    <a href="practice-linux-commands.html">Practice</a>
+    <a href="linux-command-cheatsheet.html">Cheatsheet</a>
+    <a href="linux-beginner-faq.html">FAQ</a>
+    <a href="install-ubuntu-on-virtualbox.html">VirtualBox setup</a>
     <a href="../sales.html">Pro</a>
     <a href="../user-agreement.html">User Agreement</a>
     <a href="../privacy.html">Privacy Notice</a>
